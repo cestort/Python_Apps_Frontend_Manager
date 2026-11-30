@@ -1,0 +1,303 @@
+/* =====================================================================================================================
+   Estilo «parte de ejercicio»: implementación de referencia (propuesta para el catálogo de la skill estilista).
+   Ficha: ficha.md.
+
+   La pantalla se lee como la documentación de plana mayor de un ejercicio o de una operación: suelo de grafito por
+   escalones, texto en tono papel, UNA tinta ocre de marcado y filetes de 1 px. Rótulos en una grotesca variable
+   estrechada (Archivo) y todo lo que se cuenta o se fecha en monoespaciada tabular (JetBrains Mono). Plano: la
+   profundidad la dan los escalones, no las sombras. SOLO OSCURO.
+
+   Uso directo: clase .pe en <html> y las clases .pe-* en las piezas. Para adoptarlo en un proyecto con sus propias
+   clases (Bootstrap, por ejemplo), se mapea la paleta del proyecto a las variables del primer bloque y se llevan las
+   recetas a sus clases. Todo el color sale de ese bloque: los velos, los tonos de texto de estado y los anillos se
+   derivan con color-mix().
+   ===================================================================================================================== */
+
+/* ---- letra: servida en local (fonts/, licencia OFL). Sin ellas cae a Segoe UI / Consolas y se pierde la anchura */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-var.woff2") format("woff2-variations"), url("fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+.pe {
+  color-scheme: dark;
+
+  /* ---- paleta del proyecto: lo único que hay que sobrescribir al adoptarlo ---- */
+  /* grafito: de más hundido a más elevado */
+  --pe-hundido: #0e1012;      /* campos, bloques de código */
+  --pe-pagina: #14171a;       /* suelo de la aplicación */
+  --pe-panel: #1a1e22;        /* paneles, tarjetas, barra lateral, cabeceras de tabla */
+  --pe-control: #21262b;      /* controles, menús, botón secundario */
+  --pe-encima: #2a3036;       /* hover de control, pista de progreso, sello neutro */
+  --pe-filete: #2d3439;       /* separadores, bordes de panel y de tabla */
+  --pe-filete-2: #3b444b;     /* bordes de control, estado vacío */
+  /* papel */
+  --pe-texto: #ebe8df;
+  --pe-suave: #bfbbaf;        /* secundario, etiquetas, cabeceras de tabla */
+  --pe-apagado: #908d83;      /* metadatos, iconos en reposo; no ponerlo sobre --pe-encima */
+  /* tinta de marcado: la única voz de color */
+  --pe-acento: #d3ae50;
+  --pe-acento-hi: #e3c26c;    /* hover y texto ocre sobre grafito */
+  --pe-acento-lo: #a9883a;    /* pulsado, deshabilitado */
+  --pe-sobre-acento: #1c1708; /* texto e iconos sobre el acento */
+  /* estado: solo para estado */
+  --pe-ok: #5db37f;
+  --pe-aviso: #e98a3b;
+  --pe-peligro: #e3584d;
+  --pe-info: #7aa7d9;
+  /* series de datos o categorías: tonos que no se leen como estado ni como marcado */
+  --pe-serie-1: #8e9cf0;
+  --pe-serie-2: #d987b8;
+  --pe-serie-3: #4fb3bf;
+  --pe-serie-4: #b9b6ab;
+  --pe-letra: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pe-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* ---- derivados (no se tocan al adoptar) ---- */
+  --pe-velo: color-mix(in srgb, var(--pe-acento) 12%, transparent);      /* fila encima, enlace activo */
+  --pe-velo-2: color-mix(in srgb, var(--pe-acento) 22%, transparent);    /* fila elegida, chip de día */
+  --pe-anillo: color-mix(in srgb, var(--pe-acento) 35%, transparent);    /* anillo de foco de botón */
+  --pe-anillo-campo: color-mix(in srgb, var(--pe-acento) 22%, transparent);
+  /* borde de campo: 3:1 sobre el hundido y sobre el panel (el filete-2 solo da 1,9:1) */
+  --pe-campo-borde: color-mix(in srgb, var(--pe-apagado) 80%, var(--pe-hundido));
+  --pe-sombra: 0 6px 18px rgba(0, 0, 0, .38), 0 1px 3px rgba(0, 0, 0, .4);   /* solo lo que flota */
+  --pe-velo-modal: rgba(5, 6, 7, .66);
+
+  /* ---- medidas ---- */
+  /* en px: .pe puede ir en <html>, y un tamaño en rem sobre la raíz cambiaría todos los rem */
+  --pe-fs-xs: 11px; --pe-fs-sm: 13px; --pe-fs: 14px; --pe-fs-md: 16px;
+  --pe-fs-lg: 19px; --pe-fs-xl: 23px; --pe-fs-2xl: 28px;
+  --pe-s1: 4px; --pe-s2: 8px; --pe-s3: 12px; --pe-s4: 16px; --pe-s5: 24px; --pe-s6: 32px; --pe-s7: 48px;
+  --pe-radio-xs: 2px; --pe-radio-sm: 3px; --pe-radio: 4px; --pe-radio-lg: 6px;   /* nunca más de 6 px */
+  --pe-banda-h: 30px;
+  --pe-nav-w: 220px;
+  --pe-carril-w: 56px;
+  --pe-curva: cubic-bezier(.16, 1, .3, 1);
+  --pe-dur: 180ms;
+
+  background: var(--pe-pagina);
+  color: var(--pe-texto);
+  font-family: var(--pe-letra);
+  font-size: var(--pe-fs);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- piezas del navegador (O17) ---- */
+.pe ::selection { background: var(--pe-acento); color: var(--pe-sobre-acento); }
+.pe :focus-visible { outline: 2px solid var(--pe-acento); outline-offset: 2px; }
+.pe input, .pe textarea { caret-color: var(--pe-acento); }
+.pe * { scrollbar-width: thin; scrollbar-color: var(--pe-filete-2) transparent; }
+.pe a { color: var(--pe-texto); text-underline-offset: .18em; text-decoration-thickness: 1px; text-decoration-color: var(--pe-filete-2); }
+.pe a:hover { text-decoration-color: var(--pe-acento); }
+.pe h1, .pe h2, .pe h3 { font-weight: 640; letter-spacing: -.01em; line-height: 1.2; text-wrap: balance; margin: 0; }
+.pe p { text-wrap: pretty; }
+.pe table td, .pe table th, .pe .pe-num { font-variant-numeric: tabular-nums; }
+
+/* ---- voz de rótulo: anchura estrecha, mayúsculas espaciadas (la única que se estrecha) ---- */
+.pe-rotulo, .pe-seccion > h2, .pe-tabla th, .pe-nav__grupo, .pe-sello, .pe-totales dt, .pe-banda {
+  text-transform: uppercase;
+}
+
+/* ---- banda: arriba, fija, siempre; dice qué es lo que hay en pantalla ---- */
+.pe-banda {
+  position: fixed; inset: 0 0 auto 0; z-index: 1060; height: var(--pe-banda-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--pe-s4);
+  padding: 0 var(--pe-s3);
+  background: var(--pe-acento); color: var(--pe-sobre-acento);
+  font-size: var(--pe-fs-xs); font-weight: 700; font-stretch: 78%; letter-spacing: .14em; line-height: 1;
+}
+.pe-banda.is-sin { background: var(--pe-aviso); }
+.pe-banda__izq, .pe-banda__der { display: flex; align-items: center; gap: var(--pe-s3); min-width: 0; white-space: nowrap; overflow: hidden; }
+.pe-banda__der { justify-content: flex-end; }
+.pe-banda__marca { font-weight: 800; letter-spacing: .2em; }
+.pe-banda__sep { width: 1px; height: 12px; background: currentColor; opacity: .35; }
+.pe-banda__sub { font-weight: 600; opacity: .8; }
+.pe-banda__centro {
+  display: inline-flex; align-items: center; gap: 8px; height: 22px; padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--pe-sobre-acento) 45%, transparent);
+  border-radius: var(--pe-radio-sm); background: color-mix(in srgb, var(--pe-sobre-acento) 8%, transparent);
+  color: inherit; font: inherit; letter-spacing: .1em; font-size: 12px; font-weight: 760;
+}
+.pe-banda__dia {
+  padding: 3px 6px; border-radius: var(--pe-radio-xs);
+  background: var(--pe-sobre-acento); color: var(--pe-acento);
+}
+.pe-banda__dia, .pe-banda__reloj { font-family: var(--pe-mono); font-stretch: 100%; font-weight: 600; letter-spacing: .04em; font-size: 11.5px; }
+
+/* ---- navegación lateral rotulada; carril de iconos en estrecho ---- */
+.pe-nav {
+  position: fixed; top: var(--pe-banda-h); bottom: 0; left: 0; width: var(--pe-nav-w); z-index: 1040;
+  display: flex; flex-direction: column; overflow-y: auto;
+  background: var(--pe-panel); border-right: 1px solid var(--pe-filete);
+}
+.pe-nav__grupo {
+  display: block; padding: 14px 16px 6px; color: var(--pe-apagado);
+  font-size: var(--pe-fs-xs); font-weight: 650; font-stretch: 80%; letter-spacing: .12em; white-space: nowrap;
+}
+.pe-nav__enlace {
+  display: flex; align-items: center; gap: 10px; min-height: 32px; margin: 0 8px 1px; padding: 6px 8px;
+  border-radius: var(--pe-radio-sm); color: var(--pe-suave); text-decoration: none; font-weight: 520; white-space: nowrap;
+  transition: background-color var(--pe-dur) var(--pe-curva), color var(--pe-dur) var(--pe-curva);
+}
+.pe-nav__enlace svg { width: 16px; height: 16px; flex: none; color: var(--pe-apagado); }
+.pe-nav__enlace:hover { background: var(--pe-control); color: var(--pe-texto); }
+.pe-nav__enlace[aria-current="page"] { background: var(--pe-velo); color: var(--pe-texto); }
+.pe-nav__enlace[aria-current="page"] svg { color: var(--pe-acento); }
+.pe-main { margin-left: var(--pe-nav-w); padding: calc(var(--pe-banda-h) + var(--pe-s5)) var(--pe-s6) var(--pe-s7); min-height: 100vh; }
+.pe-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1180px) {
+  .pe-nav { width: var(--pe-carril-w); }
+  .pe-nav__grupo { display: none; }
+  .pe-nav__enlace { justify-content: center; margin: 0 6px 1px; padding: 8px 0; }
+  .pe-nav__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pe-main { margin-left: var(--pe-carril-w); padding: calc(var(--pe-banda-h) + var(--pe-s4)) var(--pe-s4) var(--pe-s6); }
+}
+@media (max-width: 640px) {
+  .pe-banda { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--pe-s2); padding: 0 var(--pe-s2); }
+  .pe-banda__sep, .pe-banda__sub, .pe-banda__reloj { display: none; }
+  .pe-banda__centro { max-width: 100%; overflow: hidden; }
+}
+
+/* ---- página: cabecera con la acción arriba a la derecha, secciones rotuladas ---- */
+.pe-pagina { max-width: 1480px; margin: 0 auto; }
+.pe-cabecera {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--pe-s4); flex-wrap: wrap;
+  padding-bottom: var(--pe-s4); margin-bottom: var(--pe-s5); border-bottom: 1px solid var(--pe-filete);
+}
+.pe-cabecera h1 { font-size: var(--pe-fs-2xl); font-weight: 660; }
+.pe-cabecera__meta { margin: 6px 0 0; color: var(--pe-apagado); font-size: var(--pe-fs-sm); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pe-cabecera__acciones { display: flex; gap: var(--pe-s2); flex-wrap: wrap; align-items: center; }
+.pe-seccion { margin-bottom: var(--pe-s6); }
+.pe-seccion > h2 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--pe-s3); margin: 0 0 var(--pe-s3);
+  font-size: var(--pe-fs-sm); font-weight: 680; font-stretch: 85%; letter-spacing: .1em; color: var(--pe-suave);
+}
+.pe-seccion__aparte { margin-left: auto; text-transform: none; letter-spacing: 0; font-stretch: 100%; font-weight: 500; color: var(--pe-apagado); }
+.pe-panel { background: var(--pe-panel); border: 1px solid var(--pe-filete); border-radius: var(--pe-radio-lg); }
+.pe-panel__cab { display: flex; align-items: center; justify-content: space-between; gap: var(--pe-s3); padding: 10px 14px; border-bottom: 1px solid var(--pe-filete); }
+.pe-panel__cab h3 { font-size: var(--pe-fs); font-weight: 640; }
+.pe-panel__cuerpo { padding: 14px; }
+.pe-apagado { color: var(--pe-apagado); }
+
+/* ---- totales: pares cifra / etiqueta separados por filetes ---- */
+.pe-totales { display: flex; flex-wrap: wrap; margin: 0 0 var(--pe-s5); background: var(--pe-panel); border: 1px solid var(--pe-filete); border-radius: var(--pe-radio-lg); }
+.pe-totales > div { flex: 1 1 140px; padding: 8px 16px; border-right: 1px solid var(--pe-filete); }
+.pe-totales > div:last-child { border-right: 0; }
+.pe-totales dt { font-size: var(--pe-fs-xs); font-weight: 620; font-stretch: 85%; letter-spacing: .07em; color: var(--pe-apagado); }
+.pe-totales dd { margin: 2px 0 0; font-family: var(--pe-mono); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- tablas como anexos de un parte ---- */
+.pe-tabla-marco { border: 1px solid var(--pe-filete); border-radius: var(--pe-radio-lg); overflow: auto; }
+.pe-tabla { width: 100%; border-collapse: collapse; }
+.pe-tabla th {
+  padding: 8px 12px; text-align: left; white-space: nowrap; background: var(--pe-panel);
+  font-size: var(--pe-fs-xs); font-weight: 620; font-stretch: 85%; letter-spacing: .07em; color: var(--pe-suave);
+  border-bottom: 1px solid var(--pe-filete-2);
+}
+.pe-tabla td { padding: 8px 12px; border-bottom: 1px solid var(--pe-filete); vertical-align: middle; }
+.pe-tabla tbody tr:last-child td { border-bottom: 0; }
+.pe-tabla tbody tr:hover { background: var(--pe-velo); }
+.pe-tabla tbody tr[aria-selected="true"] { background: var(--pe-velo-2); }
+/* sobre el velo del 22 % la tinta 2 baja de 4,5:1 (4,1 medido): en la fila elegida, el texto secundario sube a la tinta 1 */
+.pe-tabla tbody tr[aria-selected="true"] :is(.pe-dtg, .pe-apagado) { color: var(--pe-texto); }
+.pe-tabla .pe-num { text-align: right; }
+
+/* ---- notación temporal: grupo fecha-hora y día relativo, siempre en mono ---- */
+.pe-dtg, .pe-mono { font-family: var(--pe-mono); font-variant-numeric: tabular-nums; }
+.pe-dtg { letter-spacing: .02em; color: var(--pe-suave); white-space: nowrap; }
+.pe-dia {
+  margin-left: 6px; padding: 1px 5px; border-radius: var(--pe-radio-xs);
+  background: var(--pe-velo-2); color: var(--pe-acento-hi);
+  font-family: var(--pe-mono); font-size: var(--pe-fs-xs); font-weight: 600; letter-spacing: .04em;
+}
+
+/* ---- sello de estado: punto + palabra, nunca solo color ---- */
+.pe-sello {
+  --c: var(--pe-apagado);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: var(--pe-fs-xs); font-weight: 640; font-stretch: 88%; letter-spacing: .06em;
+  color: color-mix(in srgb, var(--c) 70%, var(--pe-texto));
+}
+.pe-sello::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
+.pe-sello.is-ok { --c: var(--pe-ok); }
+.pe-sello.is-aviso { --c: var(--pe-aviso); }
+.pe-sello.is-peligro { --c: var(--pe-peligro); }
+.pe-sello.is-info { --c: var(--pe-info); }
+.pe-sello.is-marca { --c: var(--pe-acento); }
+.pe-sello:not([class*="is-"]) { color: var(--pe-suave); }
+.pe-sello.is-vivo::before { animation: pe-latido 1.6s ease-in-out infinite; }
+@keyframes pe-latido { 50% { opacity: .35; } }
+
+/* ---- sello tintado: serie o estado en una etiqueta (fondo 16 %, texto 70 % hacia el papel, borde 45 %) ---- */
+.pe-tinte {
+  --c: var(--pe-apagado);
+  display: inline-block; padding: .28em .5em; border-radius: var(--pe-radio-sm);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: color-mix(in srgb, var(--c) 70%, var(--pe-texto));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  font-size: var(--pe-fs-xs); font-weight: 620; font-stretch: 88%; letter-spacing: .04em; line-height: 1.2;
+  white-space: nowrap;   /* una etiqueta no se parte en dos renglones */
+}
+.pe-tinte.s1 { --c: var(--pe-serie-1); } .pe-tinte.s2 { --c: var(--pe-serie-2); }
+.pe-tinte.s3 { --c: var(--pe-serie-3); } .pe-tinte.s4 { --c: var(--pe-serie-4); }
+.pe-tinte.is-ok { --c: var(--pe-ok); } .pe-tinte.is-aviso { --c: var(--pe-aviso); }
+.pe-tinte.is-peligro { --c: var(--pe-peligro); } .pe-tinte.is-info { --c: var(--pe-info); }
+
+/* ---- botones: pesan por tono, no por efecto ---- */
+.pe-boton {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12.8px;
+  border: 1px solid var(--pe-filete-2); border-radius: var(--pe-radio);
+  background: var(--pe-control); color: var(--pe-texto); cursor: pointer;
+  font: 560 var(--pe-fs-sm)/1.5 var(--pe-letra); letter-spacing: .005em;
+  transition: background-color var(--pe-dur) var(--pe-curva), border-color var(--pe-dur) var(--pe-curva), color var(--pe-dur) var(--pe-curva);
+}
+.pe-boton:hover { background: var(--pe-encima); border-color: var(--pe-apagado); }
+.pe-boton:focus-visible { box-shadow: 0 0 0 3px var(--pe-anillo); }
+.pe-boton--principal { background: var(--pe-acento); border-color: var(--pe-acento); color: var(--pe-sobre-acento); }
+.pe-boton--principal:hover { background: var(--pe-acento-hi); border-color: var(--pe-acento-hi); }
+.pe-boton--principal:active, .pe-boton--principal:disabled { background: var(--pe-acento-lo); border-color: var(--pe-acento-lo); }
+.pe-boton--contorno { background: transparent; color: var(--pe-suave); }
+.pe-boton--contorno:hover { color: var(--pe-texto); }
+.pe-boton:disabled { cursor: not-allowed; }
+
+/* ---- campos: hundidos ---- */
+.pe-etiqueta { display: block; margin-bottom: 4px; color: var(--pe-suave); font-size: var(--pe-fs-sm); font-weight: 540; }
+.pe-campo {
+  width: 100%; padding: 6px 12px; border: 1px solid var(--pe-campo-borde); border-radius: var(--pe-radio);
+  background: var(--pe-hundido); color: var(--pe-texto); font: 400 var(--pe-fs)/1.5 var(--pe-letra);
+  transition: border-color var(--pe-dur) var(--pe-curva), box-shadow var(--pe-dur) var(--pe-curva);
+}
+.pe-campo::placeholder { color: var(--pe-apagado); opacity: 1; }
+.pe-campo:focus { outline: none; border-color: var(--pe-acento); box-shadow: 0 0 0 3px var(--pe-anillo-campo); }
+.pe-campo:disabled { background: var(--pe-panel); color: var(--pe-apagado); }
+.pe-ayuda { margin-top: 4px; color: var(--pe-apagado); font-size: var(--pe-fs-xs); }
+
+/* ---- aviso: velo del estado al 14 %, borde del estado, texto papel; sin borde lateral de color ---- */
+.pe-aviso {
+  --c: var(--pe-info);
+  padding: 10px 14px; border-radius: var(--pe-radio); color: var(--pe-texto);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, var(--pe-pagina));
+}
+.pe-aviso.is-aviso { --c: var(--pe-aviso); }
+.pe-aviso.is-peligro { --c: var(--pe-peligro); }
+.pe-aviso.is-ok { --c: var(--pe-ok); }
+
+/* ---- estado vacío: filete discontinuo, qué falta y cómo resolverlo ---- */
+.pe-vacio { padding: var(--pe-s6) var(--pe-s5); text-align: center; color: var(--pe-apagado); border: 1px dashed var(--pe-filete-2); border-radius: var(--pe-radio-lg); }
+.pe-vacio strong { display: block; margin-bottom: 4px; color: var(--pe-suave); font-weight: 600; }
+
+/* ---- progreso ---- */
+.pe-progreso { height: 6px; border-radius: var(--pe-radio-xs); background: var(--pe-encima); overflow: hidden; }
+.pe-progreso > span { display: block; height: 100%; background: var(--pe-acento); }
+
+@media (max-width: 720px) {
+  .pe-cabecera h1 { font-size: var(--pe-fs-xl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe *, .pe *::before, .pe *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

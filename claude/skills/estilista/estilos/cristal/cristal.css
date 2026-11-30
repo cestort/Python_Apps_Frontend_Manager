@@ -1,0 +1,214 @@
+/* =====================================================================================================================
+   Estilo «cristal»: implementación de referencia (catálogo de la skill estilista). Ficha: ficha.md.
+
+   Láminas de vidrio esmerilado sobre un fondo de formas suaves, en dos intensidades: ARMAZÓN (barras de navegación,
+   más presente) y LÁMINA (tarjetas y cifras del contenido, más apagada). Monocromo: el color solo cuando significa.
+
+   Uso directo: clase .vd en <html> (o en el contenedor de la aplicación) y las clases .vd-* en las piezas. Para
+   adoptarlo en un proyecto con sus propias clases, se copia la receta del material a esas clases y se mapea la
+   paleta (--vd-texto, --vd-suave, --vd-pagina, --vd-panel, --vd-acento y los colores con significado).
+   Todo el color sale de esas variables: con otra paleta, el vidrio la sigue.
+   ===================================================================================================================== */
+
+.vd {
+  color-scheme: light dark;
+
+  /* ---- paleta del proyecto: lo único que hay que sobrescribir al adoptarlo ---- */
+  --vd-texto: light-dark(#1f2328, #e6edf3);
+  --vd-suave: light-dark(#59636e, #9198a1);
+  --vd-pagina: light-dark(#f2f4f7, #0d1117);
+  --vd-panel: light-dark(#ffffff, #161b22);
+  --vd-acento: light-dark(#0969da, #4493f8);
+  --vd-aviso: light-dark(#9a6700, #d29922);
+  --vd-peligro: light-dark(#cf222e, #f85149);
+  --vd-ok: light-dark(#1a7f37, #3fb950);
+  --vd-letra: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- fondo: formas suaves y quietas, del tono del acento, para que el vidrio tenga algo que esmerilar ---- */
+  --vd-forma-1: light-dark(color-mix(in srgb, var(--vd-acento) 11%, transparent), color-mix(in srgb, var(--vd-acento) 17%, transparent));
+  --vd-forma-2: light-dark(rgba(110, 120, 150, .10), rgba(120, 140, 175, .12));
+  --vd-forma-3: light-dark(color-mix(in srgb, var(--vd-acento) 7%, transparent), rgba(200, 205, 215, .05));
+
+  /* ---- armazón: barras lateral y de arriba ---- */
+  --vd-a-cuerpo: light-dark(rgba(255, 255, 255, .34), rgba(255, 255, 255, .03));
+  --vd-a-canto: light-dark(rgba(255, 255, 255, .50), rgba(255, 255, 255, .055));    /* cantos laterales: grosor */
+  --vd-a-centro: light-dark(rgba(255, 255, 255, .18), rgba(255, 255, 255, .005));
+  --vd-a-tapa: light-dark(rgba(255, 255, 255, .30), rgba(255, 255, 255, .025));     /* arriba y abajo */
+  --vd-a-borde: light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .16));
+  --vd-a-brillo: light-dark(rgba(255, 255, 255, .95), rgba(255, 255, 255, .20));    /* brillo especular, canto de arriba */
+  --vd-a-brillo-lado: light-dark(rgba(255, 255, 255, .55), rgba(255, 255, 255, .07));
+  --vd-a-sombra: light-dark(rgba(31, 35, 40, .10), rgba(0, 0, 0, .32));
+  --vd-a-desenfoque: 12px;
+  --vd-a-saturacion: 140%;
+  --vd-a-radio: 26px;
+
+  /* ---- lámina: tarjetas, cifras y fichas del contenido ---- */
+  --vd-l-cuerpo: light-dark(rgba(255, 255, 255, .52), rgba(255, 255, 255, .035));
+  --vd-l-cuerpo-encima: light-dark(rgba(255, 255, 255, .70), rgba(255, 255, 255, .06));
+  --vd-l-borde: light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .09));
+  --vd-l-borde-encima: light-dark(color-mix(in srgb, var(--vd-acento) 30%, transparent), rgba(255, 255, 255, .20));
+  --vd-l-brillo: light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .06));
+  --vd-l-sombra: light-dark(rgba(31, 35, 40, .07), rgba(0, 0, 0, .28));
+  --vd-l-desenfoque: 14px;
+  --vd-l-saturacion: 130%;
+  --vd-l-radio: 16px;
+  --vd-l-radio-medio: 14px;
+  --vd-l-radio-chico: 12px;
+  --vd-perfil: light-dark(rgba(31, 35, 40, .07), rgba(0, 0, 0, 0));               /* contorno: en claro el filete blanco no basta */
+  --vd-filete: light-dark(rgba(31, 35, 40, .08), rgba(255, 255, 255, .07));       /* filetes de tabla dentro del vidrio */
+  --vd-fila-encima: light-dark(rgba(255, 255, 255, .55), rgba(255, 255, 255, .04));
+
+  /* ---- tinta del armazón: cuatro niveles (medidos: todos ≥ 4,5:1 sobre el fondo real) ---- */
+  --vd-tinta-1: light-dark(rgba(18, 22, 30, .92), rgba(255, 255, 255, .92));   /* texto principal */
+  --vd-tinta-2: light-dark(rgba(18, 22, 30, .78), rgba(255, 255, 255, .80));   /* enlaces */
+  --vd-tinta-3: light-dark(rgba(18, 22, 30, .66), rgba(255, 255, 255, .62));   /* miga, iconos */
+  --vd-tinta-4: light-dark(rgba(18, 22, 30, .62), rgba(255, 255, 255, .54));   /* etiquetas de grupo (se distinguen por las versalitas) */
+  /* texto apagado del contenido sobre la lámina: un quinto más cerca del principal (regla O9b) */
+  --vd-suave-vidrio: color-mix(in srgb, var(--vd-suave) 80%, var(--vd-texto));
+
+  /* ---- piezas menores ---- */
+  --vd-cuadro: light-dark(rgba(255, 255, 255, .55), rgba(255, 255, 255, .06));
+  --vd-cuadro-borde: light-dark(rgba(31, 35, 40, .10), rgba(255, 255, 255, .12));
+  --vd-pastilla: light-dark(rgba(255, 255, 255, .78), rgba(255, 255, 255, .14));
+  --vd-pastilla-borde: light-dark(rgba(31, 35, 40, .14), rgba(255, 255, 255, .30));
+  --vd-activo: light-dark(rgba(18, 22, 30, .90), rgba(255, 255, 255, .95));      /* cuadro sólido: nunca color */
+  --vd-activo-icono: light-dark(rgba(255, 255, 255, .96), rgba(10, 12, 18, .92));
+  --vd-segmento: light-dark(rgba(255, 255, 255, .95), rgba(255, 255, 255, .13));
+  --vd-surco: light-dark(rgba(31, 35, 40, .10), rgba(0, 0, 0, .34));
+  --vd-separador: light-dark(rgba(31, 35, 40, .14), rgba(255, 255, 255, .18));
+  --vd-foco: light-dark(color-mix(in srgb, var(--vd-acento) 60%, transparent), rgba(255, 255, 255, .60));
+
+  /* ---- movimiento ---- */
+  --vd-curva: cubic-bezier(.2, .8, .2, 1);
+  --vd-t-encima: .15s;
+}
+
+/* ---- el fondo ---- */
+.vd-fondo {
+  background:
+    radial-gradient(42% 38% at 18% 22%, var(--vd-forma-1), transparent 70%),
+    radial-gradient(38% 42% at 82% 48%, var(--vd-forma-2), transparent 70%),
+    radial-gradient(50% 40% at 40% 92%, var(--vd-forma-3), transparent 70%),
+    var(--vd-pagina);
+  background-attachment: fixed;
+  color: var(--vd-texto);
+  font-family: var(--vd-letra);
+}
+
+/* ---- armazón: una receta ---- */
+.vd-armazon {
+  border: 1px solid var(--vd-a-borde);
+  border-radius: var(--vd-a-radio);
+  background:
+    linear-gradient(90deg, var(--vd-a-canto), var(--vd-a-centro) 16%, var(--vd-a-centro) 84%, var(--vd-a-canto)),
+    linear-gradient(180deg, var(--vd-a-tapa), transparent 18%, transparent 82%, var(--vd-a-tapa)),
+    var(--vd-a-cuerpo);
+  -webkit-backdrop-filter: blur(var(--vd-a-desenfoque)) saturate(var(--vd-a-saturacion));
+  backdrop-filter: blur(var(--vd-a-desenfoque)) saturate(var(--vd-a-saturacion));
+  box-shadow: inset 0 1px 0 var(--vd-a-brillo), inset 1px 0 0 var(--vd-a-brillo-lado), inset -1px 0 0 var(--vd-a-brillo-lado),
+              0 0 0 1px var(--vd-perfil), 0 18px 50px var(--vd-a-sombra);
+  color: var(--vd-tinta-1);
+}
+.vd-armazon--barra { --vd-a-radio: 20px; box-shadow: inset 0 1px 0 var(--vd-a-brillo), 0 0 0 1px var(--vd-perfil), 0 14px 40px var(--vd-a-sombra); }
+
+/* ---- lámina: una receta; cada variante solo cambia sus variables ---- */
+.vd-lamina {
+  --vd-cuerpo: var(--vd-l-cuerpo);
+  --vd-radio: var(--vd-l-radio);
+  --vd-caida: 0 6px 20px var(--vd-l-sombra);
+  --vd-suave: var(--vd-suave-vidrio);
+  background: var(--vd-cuerpo);
+  border: 1px solid var(--vd-l-borde);
+  border-radius: var(--vd-radio);
+  -webkit-backdrop-filter: blur(var(--vd-l-desenfoque)) saturate(var(--vd-l-saturacion));
+  backdrop-filter: blur(var(--vd-l-desenfoque)) saturate(var(--vd-l-saturacion));
+  box-shadow: inset 0 1px 0 var(--vd-l-brillo), 0 0 0 1px var(--vd-perfil), var(--vd-caida);
+  transition: background var(--vd-t-encima) ease, border-color var(--vd-t-encima) ease, transform var(--vd-t-encima) ease;
+}
+.vd-lamina--cifra { --vd-radio: var(--vd-l-radio-medio); --vd-caida: 0 4px 14px var(--vd-l-sombra); }
+.vd-lamina--enlace:hover { --vd-cuerpo: var(--vd-l-cuerpo-encima); border-color: var(--vd-l-borde-encima); transform: translateY(-1px); }
+.vd-lamina--aviso { --vd-cuerpo: var(--vd-l-cuerpo-encima); --vd-caida: 0 18px 44px var(--vd-l-sombra); }
+
+/* superposiciones (modales, menús desplegables, avisos emergentes): lámina OPACA (O33). Sobre el velo oscuro de un
+   modal el vidrio claro se vuelve gris y deja ver el contenido de detrás; un menú que cuelga de una barra con
+   backdrop-filter no puede esmerilar la página (O34). Misma forma (radio, filete, brillo, sombra larga), cuerpo sólido
+   del panel y sin desenfoque. */
+.vd-lamina--opaca {
+  --vd-cuerpo: var(--vd-panel);
+  --vd-caida: 0 18px 44px var(--vd-l-sombra);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* sin backdrop-filter (navegadores viejos, modo ahorro), el vidrio sería casi invisible: cuerpo casi opaco */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vd-armazon { background: color-mix(in srgb, var(--vd-panel) 92%, transparent); }
+  .vd-lamina { --vd-cuerpo: color-mix(in srgb, var(--vd-panel) 94%, transparent); }
+}
+
+/* tablas dentro del vidrio: filetes finos y la fila al pasar con el mismo velo; la tabla no se vuelve de cristal */
+.vd-lamina :is(th, td) { border-bottom: 1px solid var(--vd-filete); }
+.vd-lamina tbody tr:hover { background: var(--vd-fila-encima); }
+
+/* ---- tinta y tipografía propia ---- */
+.vd-tinta-2 { color: var(--vd-tinta-2); }
+.vd-tinta-3 { color: var(--vd-tinta-3); }
+.vd-tinta-4 { color: var(--vd-tinta-4); }
+.vd-grupo { color: var(--vd-tinta-4); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.vd-titulo { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.vd-apagado { color: var(--vd-suave); }
+
+/* ---- color con significado ---- */
+/* barrita: un borde lateral de color se curvaría con el radio (O12) */
+.vd-marca { position: relative; }
+.vd-marca::before {
+  content: ""; position: absolute; left: -1px; top: 18px; width: 3px; height: 22px;
+  border-radius: 0 3px 3px 0; background: var(--vd-color-marca, var(--vd-acento));
+}
+/* píldora: el texto de color con significado lleva su fondo sólido y conserva su contraste (O25); nunca se recolorea */
+.vd-pildora {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor;
+  background: var(--vd-panel); font-size: 12px; font-weight: 700; letter-spacing: .03em; white-space: nowrap;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---- piezas menores ---- */
+.vd-cuadro {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border-radius: 10px; background: var(--vd-cuadro); border: 1px solid var(--vd-cuadro-borde); color: var(--vd-tinta-3);
+}
+.vd-cuadro svg { width: 16px; height: 16px; }
+.vd-activo .vd-cuadro, .vd-cuadro.vd-activo { background: var(--vd-activo); border-color: transparent; color: var(--vd-activo-icono); }
+.vd-pastilla {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px;
+  border-radius: 10px; background: var(--vd-pastilla); border: 1px solid var(--vd-pastilla-borde);
+  color: var(--vd-tinta-1); font: inherit; font-size: 13px; cursor: pointer;
+}
+.vd-segmentado {
+  display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--vd-l-radio-chico);
+  background: var(--vd-l-cuerpo); border: 1px solid var(--vd-l-borde);
+  box-shadow: inset 0 1px 0 var(--vd-l-brillo), 0 0 0 1px var(--vd-perfil);
+}
+.vd-segmentado > * {
+  appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; cursor: pointer;
+  padding: 6px 14px; border-radius: 9px; color: var(--vd-suave-vidrio);
+  transition: background var(--vd-t-encima) ease, color var(--vd-t-encima) ease;
+}
+.vd-segmentado > :hover { color: var(--vd-texto); }
+.vd-segmentado > [aria-pressed="true"], .vd-segmentado > [aria-selected="true"] {
+  background: var(--vd-segmento); color: var(--vd-texto); font-weight: 600;
+  box-shadow: 0 1px 3px var(--vd-l-sombra), inset 0 0 0 1px var(--vd-l-borde);
+}
+.vd-surco { border-radius: 999px; background: var(--vd-surco); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12); }
+.vd-separador { height: 1px; border: 0; background: linear-gradient(90deg, transparent, var(--vd-separador), transparent); }
+.vd :focus-visible { outline: 2px solid var(--vd-foco); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-lamina, .vd-segmentado > * { transition: none; }
+  .vd-lamina--enlace:hover { transform: none; }
+}
+@media (prefers-contrast: more) {
+  .vd-lamina { --vd-cuerpo: color-mix(in srgb, var(--vd-panel) 90%, transparent); }
+  .vd-pildora { border-width: 2px; }
+}

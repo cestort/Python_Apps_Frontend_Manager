@@ -1,0 +1,15 @@
+# Requisitos de las herramientas de las seis skills (preparador, revisor-ux, corrector-ux, estilista, verificador y
+# flujo-interfaz). Python 3.11 o posterior.
+#
+# Instalación, en un entorno virtual propio (no en el Python del sistema ni en el de otro proyecto):
+#   python -m venv venv
+#   venv/Scripts/python -m pip install -r requisitos.txt      (en Linux o macOS: venv/bin/python)
+#   venv/Scripts/python -m playwright install chromium
+#
+# Son las versiones con las que se probaron las herramientas.
+playwright==1.62.0
+pillow==13.0.0
+#
+# Las herramientas de Django y Flask del preparador (rutas_django.py, plantillas_django.py, modelos_django.py,
+# rutas_flask.py, modelos_flask.py) se lanzan con el Python del proyecto que se prepara, porque importan su aplicación
+# (Django, Flask, SQLAlchemy, Jinja2, Werkzeug). Esas dependencias son del proyecto y no van aquí.

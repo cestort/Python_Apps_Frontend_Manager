@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" class="vd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cristal · muestra</title>
+<link rel="stylesheet" href="cristal.css">
+<style>
+  /* maquetación de la muestra (no es parte del estilo) */
+  * { box-sizing: border-box; }
+  html[data-tema="claro"] { color-scheme: light; }
+  html[data-tema="oscuro"] { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; }
+  .app { display: grid; grid-template-columns: 260px 1fr; gap: 14px; padding: 14px; min-height: 100vh; }
+  .lateral { padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 14px; height: calc(100vh - 28px); }
+  .marca-app { font-weight: 700; letter-spacing: .3em; padding: 4px 4px 14px; }
+  .lateral a { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 12px; color: var(--vd-tinta-2); text-decoration: none; font-size: 14px; }
+  .lateral a:hover { background: light-dark(rgba(31,35,40,.05), rgba(255,255,255,.06)); }
+  .lateral a.vd-activo { color: var(--vd-tinta-1); font-weight: 600; }
+  .lateral .vd-grupo { padding: 14px 4px 6px; }
+  .principal { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .barra { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+  .barra .miga { font-size: 13px; }
+  .barra .espacio { flex: 1; }
+  .cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cifras .vd-lamina { padding: 14px 16px; }
+  .valor { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .etiqueta { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .rejilla { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .vd-lamina.tarjeta { padding: 18px 20px; }
+  .tarjeta h2 { margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; }
+  th { font-size: 12px; font-weight: 600; color: var(--vd-suave); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+  .pila { display: flex; flex-direction: column; gap: 16px; }
+  .temas { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 6px; }
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .lateral { position: static; height: auto; }
+    .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rejilla { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="vd-fondo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-grafica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+</svg>
+
+<div class="app">
+  <nav class="lateral vd-armazon" aria-label="Principal">
+    <div class="marca-app">ALMACÉN</div>
+    <a href="#" class="vd-activo" aria-current="page"><span class="vd-cuadro"><svg><use href="#i-inicio"/></svg></span>Inicio</a>
+    <a href="#"><span class="vd-cuadro"><svg><use href="#i-lista"/></svg></span>Pedidos</a>
+    <a href="#"><span class="vd-cuadro"><svg><use href="#i-aviso"/></svg></span>Incidencias</a>
+    <div class="vd-grupo">Análisis</div>
+    <a href="#"><span class="vd-cuadro"><svg><use href="#i-grafica"/></svg></span>Rotación</a>
+    <a href="#"><span class="vd-cuadro"><svg><use href="#i-ajustes"/></svg></span>Ajustes</a>
+  </nav>
+
+  <main class="principal">
+    <header class="barra vd-armazon vd-armazon--barra">
+      <span class="miga vd-tinta-3">Inicio › Resumen del día</span>
+      <span class="espacio"></span>
+      <div class="vd-segmentado" role="group" aria-label="Periodo">
+        <button aria-pressed="true">Hoy</button><button aria-pressed="false">Semana</button><button aria-pressed="false">Mes</button>
+      </div>
+      <button class="vd-pastilla" type="button">Exportar</button>
+    </header>
+
+    <section class="cifras" aria-label="Cifras del día">
+      <div class="vd-lamina vd-lamina--cifra"><div class="valor">1 284</div><div class="etiqueta vd-apagado">Pedidos</div></div>
+      <div class="vd-lamina vd-lamina--cifra"><div class="valor">96 %</div><div class="etiqueta vd-apagado">A tiempo</div></div>
+      <div class="vd-lamina vd-lamina--cifra"><div class="valor">17</div><div class="etiqueta vd-apagado">Incidencias</div></div>
+      <div class="vd-lamina vd-lamina--cifra"><div class="valor">3,2 h</div><div class="etiqueta vd-apagado">Preparación media</div></div>
+    </section>
+
+    <div class="rejilla">
+      <section class="vd-lamina tarjeta">
+        <h2 class="vd-titulo">Pedidos pendientes</h2>
+        <table>
+          <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="num">Líneas</th></tr></thead>
+          <tbody>
+            <tr><td>P-20418</td><td>Ferretería Norte</td><td><span class="vd-pildora" style="color:var(--vd-peligro)">● RETRASADO</span></td><td class="num">42</td></tr>
+            <tr><td>P-20421</td><td>Hogar Sur</td><td><span class="vd-pildora" style="color:var(--vd-aviso)">● EN RIESGO</span></td><td class="num">8</td></tr>
+            <tr><td>P-20425</td><td>Talleres Río</td><td><span class="vd-pildora" style="color:var(--vd-ok)">● A TIEMPO</span></td><td class="num">15</td></tr>
+            <tr><td>P-20430</td><td>Mercado Central</td><td><span class="vd-pildora" style="color:var(--vd-ok)">● A TIEMPO</span></td><td class="num">3</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="pila">
+        <section class="vd-lamina tarjeta vd-marca">
+          <h2 class="vd-titulo">De uso diario</h2>
+          <p>Revisión de los pedidos retrasados antes de las 10:00.</p>
+          <p class="vd-apagado">Última revisión hace 2 horas · 4 pedidos</p>
+        </section>
+        <a href="#" class="vd-lamina vd-lamina--enlace tarjeta" style="display:block;color:inherit;text-decoration:none">
+          <h2 class="vd-titulo">Informe semanal</h2>
+          <p class="vd-apagado">Listo para revisar · 12 páginas</p>
+        </a>
+        <section class="vd-lamina vd-lamina--aviso tarjeta">
+          <p><strong>Muelle 3 cerrado</strong> por mantenimiento hasta las 14:00.</p>
+          <p class="vd-apagado">Los pedidos de ese muelle salen por el 2.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="temas" role="group" aria-label="Tema">
+  <button class="vd-pastilla" type="button" onclick="document.documentElement.dataset.tema='claro'">Claro</button>
+  <button class="vd-pastilla" type="button" onclick="document.documentElement.dataset.tema='oscuro'">Oscuro</button>
+  <button class="vd-pastilla" type="button" onclick="delete document.documentElement.dataset.tema">Sistema</button>
+</div>
+</body>
+</html>

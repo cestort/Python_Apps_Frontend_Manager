@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es" class="pe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte de ejercicio · muestra</title>
+<link rel="stylesheet" href="parte-de-ejercicio.css">
+<style>
+  /* maquetación de la muestra (no es parte del estilo) */
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .pila { display: grid; gap: 16px; }
+  .fila-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--pe-filete); }
+  .lista li:last-child { border-bottom: 0; }
+  @media (max-width: 1100px) { .rejilla { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .fila-campos { grid-template-columns: 1fr; } .ocultable { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+</svg>
+
+<header class="pe-banda" role="banner">
+  <div class="pe-banda__izq">
+    <span class="pe-banda__marca">Faro</span>
+    <span class="pe-banda__sep" aria-hidden="true"></span>
+    <span>Simulacro</span>
+    <span class="pe-banda__sub">Material de simulacro · Datos ficticios</span>
+  </div>
+  <div><span class="pe-banda__centro">Simulacro Pelícano-3</span></div>
+  <div class="pe-banda__der">
+    <span class="pe-banda__dia" title="Día del simulacro">D+2</span>
+    <span class="pe-banda__reloj">140930A MAR 27</span>
+  </div>
+</header>
+
+<nav class="pe-nav" aria-label="Principal">
+  <span class="pe-nav__grupo">Seguimiento</span>
+  <a class="pe-nav__enlace" href="#" aria-current="page"><svg aria-hidden="true"><use href="#i-inicio"/></svg><span class="pe-nav__texto">Situación</span></a>
+  <a class="pe-nav__enlace" href="#"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span class="pe-nav__texto">Cronología</span></a>
+  <a class="pe-nav__enlace" href="#"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span class="pe-nav__texto">Sectores</span></a>
+  <span class="pe-nav__grupo">Producción</span>
+  <a class="pe-nav__enlace" href="#"><svg aria-hidden="true"><use href="#i-lista"/></svg><span class="pe-nav__texto">Incidencias</span></a>
+  <a class="pe-nav__enlace" href="#"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="pe-nav__texto">Partes</span></a>
+</nav>
+
+<main class="pe-main">
+  <div class="pe-pagina">
+    <header class="pe-cabecera">
+      <div>
+        <h1>Situación del simulacro</h1>
+        <p class="pe-cabecera__meta"><span>Día D: <span class="pe-mono">12 MAR 27</span></span><span>Hoy: <span class="pe-mono">D+2</span></span><span>4 sectores activos</span></p>
+      </div>
+      <div class="pe-cabecera__acciones">
+        <button class="pe-boton pe-boton--contorno" type="button">Exportar parte</button>
+        <button class="pe-boton pe-boton--principal" type="button">Nueva incidencia</button>
+      </div>
+    </header>
+
+    <dl class="pe-totales" aria-label="Totales">
+      <div><dt>Incidencias</dt><dd>38</dd></div>
+      <div><dt>Abiertas</dt><dd>7</dd></div>
+      <div><dt>Unidades</dt><dd>14</dd></div>
+      <div><dt>Horas de servicio</dt><dd>212,5</dd></div>
+    </dl>
+
+    <div class="rejilla">
+      <section class="pe-seccion">
+        <h2>Incidencias del día <a class="pe-seccion__aparte" href="#">Ver la cronología</a></h2>
+        <div class="pe-tabla-marco">
+          <table class="pe-tabla">
+            <thead><tr><th>Hora (DTG)</th><th>Incidencia</th><th class="ocultable">Sector</th><th>Estado</th><th class="pe-num">Unid.</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pe-dtg">140712A MAR 27</span><span class="pe-dia">D+2</span></td><td>Bengala avistada al norte del espigón</td><td class="ocultable"><span class="pe-tinte s1">Costa norte</span></td><td><span class="pe-sello is-aviso">En curso</span></td><td class="pe-num">3</td></tr>
+              <tr aria-selected="true"><td><span class="pe-dtg">140655A MAR 27</span><span class="pe-dia">D+2</span></td><td>Embarcación a la deriva con dos personas</td><td class="ocultable"><span class="pe-tinte s3">Bahía</span></td><td><span class="pe-sello is-ok">Resuelta</span></td><td class="pe-num">2</td></tr>
+              <tr><td><span class="pe-dtg">140540A MAR 27</span><span class="pe-dia">D+2</span></td><td>Caída de la radio del puesto 4</td><td class="ocultable"><span class="pe-tinte s2">Puerto</span></td><td><span class="pe-sello is-peligro">Sin enlace</span></td><td class="pe-num">1</td></tr>
+              <tr><td><span class="pe-dtg">132310A MAR 27</span><span class="pe-dia">D+1</span></td><td>Relevo del equipo de buceo</td><td class="ocultable"><span class="pe-tinte s4">Faro</span></td><td><span class="pe-sello is-info">Planificada</span></td><td class="pe-num">4</td></tr>
+              <tr><td><span class="pe-dtg">131845A MAR 27</span><span class="pe-dia">D+1</span></td><td>Simulación de vertido en el muelle sur</td><td class="ocultable"><span class="pe-tinte s2">Puerto</span></td><td><span class="pe-sello">Borrador</span></td><td class="pe-num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="pila">
+        <section class="pe-panel">
+          <div class="pe-panel__cab"><h3>Servicios</h3><span class="pe-sello is-marca is-vivo">En vivo</span></div>
+          <div class="pe-panel__cuerpo">
+            <ul class="lista">
+              <li>Radio de coordinación <span class="pe-sello is-ok">Activo</span></li>
+              <li>Cartografía <span class="pe-sello is-ok">Activo</span></li>
+              <li>Mensajería de sectores <span class="pe-sello is-peligro">Caído</span></li>
+            </ul>
+            <p class="pe-apagado" style="margin:12px 0 6px">Avance del parte de las 12:00</p>
+            <div class="pe-progreso" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Avance del parte"><span style="width:64%"></span></div>
+          </div>
+        </section>
+
+        <div class="pe-aviso is-aviso" role="status"><strong>Marea alta a las 13:40.</strong> Los sectores de costa revisan los puntos de embarque.</div>
+
+        <form class="pe-panel" onsubmit="return false">
+          <div class="pe-panel__cab"><h3>Anotar novedad</h3></div>
+          <div class="pe-panel__cuerpo pila" style="gap:12px">
+            <div class="fila-campos">
+              <div><label class="pe-etiqueta" for="m-sector">Sector</label><select class="pe-campo" id="m-sector"><option>Costa norte</option><option>Bahía</option><option>Puerto</option></select></div>
+              <div><label class="pe-etiqueta" for="m-hora">Hora</label><input class="pe-campo pe-mono" id="m-hora" value="141005A MAR 27"></div>
+            </div>
+            <div><label class="pe-etiqueta" for="m-texto">Novedad</label><textarea class="pe-campo" id="m-texto" rows="2" placeholder="Qué ha pasado y quién lo comunica"></textarea>
+              <p class="pe-ayuda">Se añade al parte con la hora indicada.</p></div>
+            <div><button class="pe-boton" type="submit">Anotar</button></div>
+          </div>
+        </form>
+
+        <div class="pe-vacio"><strong>Sin partes de otros sectores</strong>Aparecerán aquí cuando los sectores envíen el suyo.</div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
