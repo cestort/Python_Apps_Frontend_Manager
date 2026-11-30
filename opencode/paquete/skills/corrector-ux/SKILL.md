@@ -3,7 +3,7 @@ name: corrector-ux
 description: Aplica en una copia los hallazgos de UX que la persona eligió de un informe verificado de revisor-ux, uno a uno y en su causa, y demuestra cada arreglo. Vuelve a medir: separa lo arreglado de lo que dejó de evaluarse. Comprueba que lo que se envía no cambia, sondea diálogos y teclado, y declara todos los cambios visibles, también los efectos de rebote. Trabaja solo en una copia (rama local sin seguimiento) y nunca sube ni despliega. Úsala cuando haya que arreglar hallazgos de una revisión de UX.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../claude/skills/corrector-ux`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/corrector-ux`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.

@@ -3,7 +3,7 @@ name: preparador
 description: Deja un proyecto web listo para que lo trabajen los agentes de interfaz (revisor-ux, estilista, verificador). Lo reconoce, lo arranca aislado (entorno propio, base de datos de usar y tirar, sin servicios externos), siembra datos inventados, saca la lista de pantallas comprobadas y cómo se entra, escribe el adaptador y lo prueba; deja instaladas y medidas las pruebas del proyecto; al final, si se pide, lo limpia todo. Sirve para Django y para Flask. No modifica el repositorio del proyecto. Úsala cuando haya que revisar, aplicar un estilo o verificar sobre un proyecto que todavía no tiene adaptador, o para rehacer la preparación.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../claude/skills/preparador`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/preparador`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.

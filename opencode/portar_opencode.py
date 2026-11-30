@@ -19,6 +19,7 @@ Qué hace (todo por reglas; no reescribe contenido a mano):
 
 Sale con código 1 si un parche no encuentra su ancla (el origen cambió) y no se pasó --tolerante.
 """
+import os
 import argparse
 import datetime
 import hashlib
@@ -257,6 +258,14 @@ def aplicar_parche(texto, bloques, resultado):
 # ---------------------------------------------------------------------------------------------------------------
 # Skills
 # ---------------------------------------------------------------------------------------------------------------
+def _rel(ruta, desde):
+    """Ruta relativa con barras /, para no dejar rutas de la máquina en lo generado."""
+    try:
+        return Path(os.path.relpath(Path(ruta).resolve(), Path(desde).resolve())).as_posix()
+    except ValueError:   # otra unidad en Windows
+        return Path(ruta).name
+
+
 def cabecera_skill(ident, raiz_skills, origen_txt):
     raiz = raiz_skills or "la carpeta padre de esta skill"
     return (
@@ -390,8 +399,8 @@ def main():
         (destino / sub).mkdir(parents=True, exist_ok=True)
     reglas_md, reglas_cod = reglas_texto(raiz), reglas_codigo(raiz)
     cuenta, sin_traducir = {}, []
-    informe = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "origen": str(origen),
-               "destino": str(destino), "raiz_skills": raiz, "huella_origen": None,
+    informe = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "origen": _rel(origen, destino),
+               "destino": _rel(destino, Path.cwd()), "raiz_skills": raiz, "huella_origen": None,
                "agentes": {}, "skills": {}, "parches": {}, "reglas": cuenta, "sin_traducir": sin_traducir,
                "faltan": []}
     h = hashlib.sha256()
@@ -409,7 +418,7 @@ def main():
             continue
         h.update(huella(d).encode())
         portar_skill(d, destino / "skills" / ident, ident, reglas_md, reglas_cod, a.parches, raiz,
-                     f"{origen.as_posix()}/skills/{ident}", cuenta, sin_traducir, informe)
+                     _rel(origen / "skills" / ident, destino), cuenta, sin_traducir, informe)
     informe["huella_origen"] = h.hexdigest()[:12]
     (destino / "portado.json").write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding="utf-8")
     escribir_informe(destino, informe, reglas_md, sin_traducir)

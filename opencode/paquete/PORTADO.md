@@ -1,6 +1,6 @@
-# Portado a OpenCode — 2026-11-30T20:18:08
+# Portado a OpenCode — 2026-11-30T20:30:39
 
-- Origen: `../claude` (huella fd66052fbaa0)
+- Origen: `../../claude` (huella d62fb955df1f)
 - Destino: `opencode/paquete`
 - Raíz de skills en OpenCode: `(relativa: ../<skill>/)`
 

@@ -3,7 +3,7 @@ name: estilista
 description: Imprime un estilo visual en un frontend web a partir de una ficha de estilo, propia del proyecto o del catálogo que trae la skill (estilos/catalogo.md: hoy «cristal»), y dice qué estilos hay cuando se lo preguntan. Extrae la ficha del código si no existe, aplica el estilo a pantallas nuevas, lo consolida en un material único con variables y demuestra con capturas que no rompe nada (comparación píxel a píxel, contraste medido sobre el fondo real, pruebas del proyecto y revisión de UX). Trabaja siempre en una copia. Úsala cuando pidan extraer, documentar, aplicar, extender, unificar o ajustar el estilo de una interfaz (un tema, un material como el vidrio, una paleta), o refactorizar el CSS de estilo sin cambiar su aspecto.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../claude/skills/estilista`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/estilista`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.

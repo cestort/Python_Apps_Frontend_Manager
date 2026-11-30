@@ -3,7 +3,7 @@ name: flujo-interfaz
 description: Guion del ORQUESTADOR (la sesión principal, no un agente) para llevar un proceso de interfaz con los agentes preparador, revisor-ux, corrector-ux, estilista y verificador. Dice en qué orden lanzarlos, qué encargo darle a cada uno, cómo repartir puertos y carpetas, qué pasar de uno a otro, cuándo parar a preguntar a la persona y cómo entregar el informe final. Úsala cuando pidan «el proceso completo de interfaz» sobre un proyecto, o una parte (solo revisar y verificar, aplicar o catalogar un estilo y verificarlo, preparar un proyecto), o probar los propios agentes sobre un proyecto nuevo.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../claude/skills/flujo-interfaz`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/flujo-interfaz`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.
