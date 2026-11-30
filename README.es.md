@@ -317,5 +317,7 @@ textos.
 
 ## Licencia
 
-Por definir. Mientras no haya licencia, todos los derechos están reservados por el autor. Abre una incidencia si
-quieres usarlo.
+[MIT](LICENSE). Puedes usarlo, modificarlo y compartirlo manteniendo el aviso de copyright.
+
+Las fuentes que acompañan al estilo `parte-de-ejercicio` conservan sus propias licencias (SIL Open Font License), que
+están junto a ellas en `claude/skills/estilista/estilos/parte-de-ejercicio/fonts/`.

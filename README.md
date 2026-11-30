@@ -290,5 +290,7 @@ language. The adapter's `IDIOMA` (or the page's `lang`) sets which language the 
 
 ## License
 
-To be defined. Until a license is added, all rights are reserved by the author. Please open an issue if you want to
-use it.
+[MIT](LICENSE). You can use, modify and share it, keeping the copyright notice.
+
+The fonts bundled with the `parte-de-ejercicio` style keep their own licenses (SIL Open Font License), included next
+to them in `claude/skills/estilista/estilos/parte-de-ejercicio/fonts/`.
