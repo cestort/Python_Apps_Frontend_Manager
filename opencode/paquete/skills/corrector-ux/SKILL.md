@@ -3,7 +3,7 @@ name: corrector-ux
 description: Aplica en una copia los hallazgos de UX que la persona eligió de un informe verificado de revisor-ux, uno a uno y en su causa, y demuestra cada arreglo. Vuelve a medir: separa lo arreglado de lo que dejó de evaluarse. Comprueba que lo que se envía no cambia, sondea diálogos y teclado, y declara todos los cambios visibles, también los efectos de rebote. Trabaja solo en una copia (rama local sin seguimiento) y nunca sube ni despliega. Úsala cuando haya que arreglar hallazgos de una revisión de UX.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/corrector-ux`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../skills/corrector-ux`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.
@@ -122,6 +122,10 @@ Para cada hallazgo:
 - **Causa o mitigación:** si la causa no se puede tocar (un tema compilado, una librería), busca la mitigación en lo
   que sí puedes tocar (una regla en la hoja propia, un atributo) y di cuál es cuál: «causa en X, sin tocar; mitigado
   en Y». No escribas «no se podía» si había una mitigación.
+- **Si el proyecto compila su CSS** (Sass, gulp, webpack: lo dice `COMO_ARRANCAR.md`), el arreglo va en la fuente y
+  se compila con la orden del proyecto. No copies a mano el cambio en el compilado: lo que medirías es tu copia, no lo
+  que dará la compilación (`../estilista/referencias/oficio.md`, O39). Si no se puede compilar, dilo en «Decisiones para
+  la persona».
 - **Commits de rebote:** tras cada commit que arregla un efecto de otro, repite los estados que toca (0 y N avisos,
   lista vacía, menú abierto, los anchos de sus `@media`) con el árbol de ese último commit. Una prueba anterior al
   commit no vale para él (pasó: la insignia «0» de avisos entre 1200 y 1399 px).

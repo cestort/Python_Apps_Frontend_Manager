@@ -10,6 +10,8 @@ Operaciones:
   título del mismo nivel o superior).
 - `sustituir "<texto literal>"`: cambia ese texto por el bloque (sin el salto de línea final).
 - `tras-texto "<texto literal>"`: inserta el bloque justo después de ese texto.
+- `quitar-seccion "<línea de título exacta>"`: quita la sección entera (hasta el siguiente título del mismo nivel
+  o superior) y pone el bloque en su lugar; un bloque vacío solo la quita.
 
 Todo lo que hay antes del primer bloque (este preámbulo) no se aplica.
 
@@ -54,3 +56,5 @@ Cuando llega el mensaje `<background-result kind="subagent">` de un agente, comp
   tiende a usar el `python` del sistema. Avisa de que las herramientas largas (`auditar.py`, `sondas.py`,
   `capturar.py`) necesitan `timeout` en la herramienta `shell` (por defecto corta a los 2 minutos) o
   `background: true`.
+
+<!-- parche: quitar-seccion "## 8. Sin persona delante (modo desatendido)" -->

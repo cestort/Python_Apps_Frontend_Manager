@@ -47,10 +47,13 @@ estilos/<estilo>/
   muestra_claro.png   y muestra_oscuro.png: para verlo sin abrir nada
 ```
 
-Hoy trae dos:
+Hoy trae tres:
 - **cristal:** láminas de vidrio esmerilado sobre formas suaves, monocromo, en claro y oscuro, para paneles de trabajo;
 - **parte de ejercicio:** grafito, papel y una tinta ocre, solo oscuro, para herramientas de operador en salas en
-  penumbra.
+  penumbra;
+- **grafito:** tarjetas perla que flotan sobre un fondo gris azulado y piezas de grafito casi negro; la pieza
+  importante se destaca invirtiendo claro y oscuro, sin color de acento; botones en píldora y títulos muy pesados. En
+  claro y oscuro, para paneles de densidad media con aspecto «de producto». En prueba: aún sin uso en producción.
 
 ## Dos tipos de ficha
 
@@ -131,7 +134,7 @@ existe, la estilista te propone crearlo y no lo escribe sin tu permiso.
 SKILL.md              lo que lee el agente: procedimiento paso a paso
 LEEME.md              este manual
 estilos/              el catálogo de estilos
-referencias/          oficio.md (las reglas de diseño O1–O35) y ficha.md (cómo se escribe una ficha)
+referencias/          oficio.md (las reglas de diseño O1–O39) y ficha.md (cómo se escribe una ficha)
 herramientas/         capturar, comparar, contraste, cifras, regresiones, alcance, diseno, inventario,
                       comprobar_muestra y lámina (Python; todas con --help)
 plantilla_adaptador/  para preparar un proyecto

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es" class="gr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafito · muestra</title>
+<link rel="stylesheet" href="grafito.css">
+<style>
+  /* maquetación de la muestra (no es parte del estilo) */
+  * { box-sizing: border-box; }
+  body { margin: 0; position: relative; }
+  .app { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 20px 32px 48px; }
+  .cabecera { margin: 44px 0 32px; }
+  .cabecera .gr-ceja { margin-top: 36px; }
+  .resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .resumen .gr-tarjeta { display: grid; gap: 10px; align-content: start; }
+  .resumen .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .avisos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .pila { display: grid; gap: 20px; }
+  .tarjeta-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tarjeta-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gr-filete); flex-wrap: wrap; }
+  .form { display: grid; gap: 16px; margin-top: 16px; }
+  .botonera { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pie { margin-top: 40px; font-size: 13px; }
+  /* iconos de sprite: el trazo del <use> en currentColor (así lo pinta y así lo lee el medidor) */
+  svg > use { fill: none; stroke: currentColor; }
+  .visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 1100px) { .resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rejilla { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .app { padding: 12px 14px 32px; }
+    .resumen, .avisos { grid-template-columns: minmax(0, 1fr); }
+    .gr-barra { gap: 10px; padding-left: 14px; flex-wrap: wrap; }
+    .gr-barra .gr-nav { order: 3; flex-basis: 100%; margin: 0; }
+    .gr-barra__acciones { margin-left: auto; }
+    .ocultable { display: none; }
+    .gr-tabla { min-width: 520px; }
+    .cabecera { margin-top: 28px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-marca" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-flecha-izq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-puntos" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+</svg>
+
+<svg class="gr-ondas" viewBox="0 0 1100 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gr-onda-a" x1="0" y1="0" x2=".55" y2="1">
+      <stop offset="0" class="gr-onda-luz"/><stop offset=".38" class="gr-onda-medio"/><stop offset="1" class="gr-onda-sombra"/>
+    </linearGradient>
+    <linearGradient id="gr-onda-b" x1="1" y1="0" x2=".3" y2="1">
+      <stop offset="0" class="gr-onda-medio"/><stop offset=".5" class="gr-onda-luz"/><stop offset="1" class="gr-onda-medio"/>
+    </linearGradient>
+    <filter id="gr-onda-suave"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <path d="M120 720C360 700 520 560 640 420C760 280 900 190 1100 175V720Z" fill="url(#gr-onda-a)" opacity=".85"/>
+  <path d="M120 720C360 700 520 560 640 420C760 280 900 190 1100 175" fill="none" class="gr-onda-brillo" stroke-width="2" opacity=".9" filter="url(#gr-onda-suave)"/>
+  <path d="M340 720C560 690 720 610 860 530C960 475 1030 455 1100 452V720Z" fill="url(#gr-onda-b)" opacity=".7"/>
+  <path d="M340 720C560 690 720 610 860 530C960 475 1030 455 1100 452" fill="none" class="gr-onda-brillo" stroke-width="1.5" opacity=".8" filter="url(#gr-onda-suave)"/>
+</svg>
+
+<div class="app">
+  <nav class="gr-barra" aria-label="Principal">
+    <a class="gr-marca" href="#"><svg aria-hidden="true"><use href="#i-marca"/></svg>Compras Lumen</a>
+    <ul class="gr-nav">
+      <li><a href="#" aria-current="page">Resumen</a></li>
+      <li><a href="#">Solicitudes</a></li>
+      <li><a href="#">Proveedores</a></li>
+      <li><a href="#">Presupuesto</a></li>
+      <li><a href="#">Informes</a></li>
+    </ul>
+    <div class="gr-barra__acciones">
+      <button class="gr-boton gr-boton--contorno gr-boton--icono" type="button" aria-label="Buscar"><svg aria-hidden="true"><use href="#i-buscar"/></svg></button>
+      <button class="gr-boton" type="button"><svg aria-hidden="true"><use href="#i-mas"/></svg>Nueva solicitud</button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="cabecera">
+      <div class="gr-cabecera__fila">
+        <span>Compras · Resumen</span>
+        <span class="gr-cabecera__linea" aria-hidden="true"></span>
+        <span class="gr-contador" aria-label="Semana 48 de 52">48 / 52</span>
+      </div>
+      <p class="gr-ceja">Panel de trabajo · noviembre de 2026</p>
+      <h1 class="gr-titulo">Solicitudes de compra</h1>
+      <p class="gr-entradilla">Lo que espera tu firma, lo que se ha movido esta semana y lo que se ha atascado. Datos inventados para la muestra.</p>
+    </header>
+
+    <section class="resumen" aria-label="Resumen de la semana">
+      <article class="gr-tarjeta">
+        <p class="gr-ceja">Abiertas</p>
+        <span class="gr-cifra">128</span>
+        <p class="gr-suave" style="margin:0">14 más que la semana pasada</p>
+      </article>
+      <article class="gr-tarjeta gr-invertida">
+        <p class="gr-ceja">Pendientes de tu firma</p>
+        <span class="gr-cifra">37</span>
+        <p class="gr-suave" style="margin:0">9 llevan más de 5 días esperando</p>
+        <div class="acciones">
+          <a class="gr-boton gr-boton--chico" href="#">Revisar ahora<svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="gr-boton gr-boton--contorno gr-boton--chico" href="#">Criterios</a>
+        </div>
+      </article>
+      <article class="gr-tarjeta">
+        <p class="gr-ceja">Cerradas este mes</p>
+        <span class="gr-cifra">1&#8239;240</span>
+        <p class="gr-suave" style="margin:0">96 % dentro de plazo</p>
+      </article>
+      <article class="gr-tarjeta">
+        <p class="gr-ceja">Plazo medio</p>
+        <span class="gr-cifra">3,4<small>días</small></span>
+        <p class="gr-suave" style="margin:0">objetivo: 4 días</p>
+      </article>
+    </section>
+
+    <section class="avisos" aria-label="Avisos">
+      <div class="gr-aviso gr-aviso--info" role="status">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <p class="gr-aviso__titulo">Información</p>
+        <p class="gr-aviso__texto">La exportación de noviembre está lista para descargar.</p>
+      </div>
+      <div class="gr-aviso gr-aviso--ok" role="status">
+        <svg aria-hidden="true"><use href="#i-ok"/></svg>
+        <p class="gr-aviso__titulo">Aprobada</p>
+        <p class="gr-aviso__texto">La solicitud S-2041 ha pasado a compra.</p>
+      </div>
+      <div class="gr-aviso gr-aviso--aviso" role="status">
+        <svg aria-hidden="true"><use href="#i-aviso"/></svg>
+        <p class="gr-aviso__titulo">Atención</p>
+        <p class="gr-aviso__texto">Tres solicitudes superan el presupuesto del trimestre.</p>
+      </div>
+      <div class="gr-aviso gr-aviso--peligro" role="alert">
+        <svg aria-hidden="true"><use href="#i-error"/></svg>
+        <p class="gr-aviso__titulo">Error de sincronización</p>
+        <p class="gr-aviso__texto">No se pudo leer el almacén. Se reintentará a las 14:30.</p>
+      </div>
+    </section>
+
+    <div class="rejilla">
+      <div class="pila">
+        <section class="gr-tarjeta" aria-labelledby="t-ultimas">
+          <div class="tarjeta-cab">
+            <div>
+              <p class="gr-ceja">Esta semana</p>
+              <h2 class="gr-h2" id="t-ultimas">Últimas solicitudes</h2>
+            </div>
+            <button class="gr-boton gr-boton--tenue gr-boton--chico" type="button">Exportar</button>
+          </div>
+          <div class="gr-tabla-marco" role="region" aria-label="Tabla de solicitudes" tabindex="0">
+            <table class="gr-tabla">
+              <thead>
+                <tr><th scope="col">Ref.</th><th scope="col">Concepto</th><th scope="col" class="ocultable">Solicitante</th><th scope="col" class="gr-num">Importe</th><th scope="col">Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>S-2047</td><td>Sillas de sala de reuniones</td><td class="ocultable">I. Llorente</td><td class="gr-num">3&#8239;480,00 €</td><td><span class="gr-sello gr-sello--aviso">Pendiente</span></td></tr>
+                <tr class="gr-fila--elegida"><td>S-2046</td><td>Licencias de diseño (12)</td><td class="ocultable">M. Ferrán</td><td class="gr-num">7&#8239;920,00 €</td><td><span class="gr-sello gr-sello--info">En compra</span></td></tr>
+                <tr><td>S-2045</td><td>Reparación de climatización</td><td class="ocultable">T. Osorio</td><td class="gr-num">1&#8239;215,40 €</td><td><span class="gr-sello gr-sello--ok">Aprobada</span></td></tr>
+                <tr><td>S-2044</td><td>Pantallas de 27 pulgadas (8)</td><td class="ocultable">R. Quintana</td><td class="gr-num">2&#8239;632,00 €</td><td><span class="gr-sello gr-sello--peligro">Rechazada</span></td></tr>
+                <tr><td>S-2043</td><td>Material de oficina</td><td class="ocultable">A. Benet</td><td class="gr-num">184,95 €</td><td><span class="gr-sello">Borrador</span></td></tr>
+                <tr><td>S-2041</td><td>Servidor de copias</td><td class="ocultable">L. Ugarte</td><td class="gr-num">12&#8239;480,00 €</td><td><span class="gr-sello gr-sello--ok">Aprobada</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tarjeta-pie">
+            <span class="gr-suave" style="font-size:13px">6 de 128 solicitudes</span>
+            <nav class="gr-paginacion" aria-label="Páginas">
+              <button class="gr-boton gr-boton--contorno gr-boton--icono" type="button" aria-label="Página anterior" disabled><svg aria-hidden="true"><use href="#i-flecha-izq"/></svg></button>
+              <span class="gr-puntos" aria-hidden="true"><span aria-current="true"></span><span></span><span></span></span>
+              <span class="gr-contador" aria-label="Página 1 de 5">01 / 05</span>
+              <button class="gr-boton gr-boton--contorno gr-boton--icono" type="button" aria-label="Página siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </nav>
+          </div>
+        </section>
+
+        <section class="gr-tarjeta" aria-labelledby="t-acciones">
+          <p class="gr-ceja">Solicitud S-2047</p>
+          <h2 class="gr-h2" id="t-acciones">Sillas de sala de reuniones · 3&#8239;480,00 €</h2>
+          <p class="gr-suave" style="margin:6px 0 16px">Pedida por I. Llorente el 27-11-2026. Proveedor habitual; plazo de entrega, 10 días.</p>
+          <div class="botonera">
+            <button class="gr-boton" type="button">Aprobar</button>
+            <button class="gr-boton gr-boton--contorno" type="button">Pedir cambios</button>
+            <button class="gr-boton gr-boton--tenue" type="button">Comentar</button>
+            <button class="gr-boton gr-boton--peligro" type="button">Rechazar</button>
+            <button class="gr-boton" type="button" disabled>Archivar</button>
+            <button class="gr-boton gr-boton--contorno gr-boton--icono" type="button" aria-label="Más acciones"><svg aria-hidden="true"><use href="#i-puntos"/></svg></button>
+          </div>
+          <p class="gr-ayuda" style="margin-top:10px">«Archivar» se activa cuando la solicitud está cerrada.</p>
+        </section>
+      </div>
+
+      <section class="gr-tarjeta" aria-labelledby="t-rapida">
+        <p class="gr-ceja">Formulario</p>
+        <h2 class="gr-h2" id="t-rapida">Solicitud rápida</h2>
+        <form class="form" novalidate onsubmit="return false">
+          <div class="gr-grupo">
+            <label class="gr-etiqueta" for="f-concepto">Concepto</label>
+            <input class="gr-campo" id="f-concepto" name="concepto" value="Tóner para la impresora de planta 2" autocomplete="off">
+          </div>
+          <div class="gr-grupo">
+            <label class="gr-etiqueta" for="f-importe">Importe (€)</label>
+            <input class="gr-campo" id="f-importe" name="importe" inputmode="decimal" value="0" aria-invalid="true" aria-describedby="f-importe-error">
+            <p class="gr-error" id="f-importe-error"><svg aria-hidden="true"><use href="#i-error"/></svg>El importe tiene que ser mayor que 0 €.</p>
+          </div>
+          <div class="gr-grupo">
+            <label class="gr-etiqueta" for="f-centro">Centro de coste</label>
+            <select class="gr-campo" id="f-centro" name="centro">
+              <option>Administración</option>
+              <option>Dirección</option>
+              <option>Planta 1 · Taller</option>
+              <option selected>Planta 2 · Oficinas</option>
+              <option>Almacén</option>
+              <option>Logística</option>
+              <option>Mantenimiento</option>
+            </select>
+          </div>
+          <div class="gr-grupo">
+            <label class="gr-etiqueta" for="f-nota">Nota para quien firma</label>
+            <textarea class="gr-campo" id="f-nota" name="nota" rows="3" placeholder="Opcional" aria-describedby="f-nota-ayuda"></textarea>
+            <p class="gr-ayuda" id="f-nota-ayuda">Hasta 300 caracteres.</p>
+          </div>
+          <label class="gr-casilla"><input type="checkbox" name="urgente"> Es urgente</label>
+          <div class="botonera">
+            <button class="gr-boton" type="submit">Enviar a firma</button>
+            <button class="gr-boton gr-boton--tenue" type="button">Guardar borrador</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <p class="pie gr-suave">Muestra del estilo «grafito» · datos inventados.</p>
+  </main>
+</div>
+</body>
+</html>

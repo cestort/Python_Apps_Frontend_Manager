@@ -12,8 +12,16 @@ poco de frontend. Se les habla con palabras normales: *«revisa la UX de mi apli
 y 5»*, *«aplica el estilo cristal»*. Los agentes miden las páginas reales en un navegador real y trabajan sobre una
 copia de tu repositorio. Te devuelven un informe con pruebas y las decisiones que te tocan a ti.
 
-> **Estado: v0.1, experimental.** Probado en dos aplicaciones reales: una Django de unas 200 pantallas y una Flask
-> con Alpine.js y Bootstrap 5 de 85. Lee [Lo que no hace](#lo-que-no-hace) antes de usarlo.
+![Baby Buddy, antes y después: un deslizador pasa de la aplicación original a la versión con los arreglos de UX y el estilo cristal](docs/img/babybuddy_antes_despues.gif)
+
+*[Baby Buddy](https://github.com/babybuddy/babybuddy), una aplicación Django de código abierto: a la izquierda el
+original, y a la derecha después de 21 arreglos de UX verificados y el estilo `cristal`, hechos por los agentes en una
+sola pasada desatendida. Para comparar 12 pantallas en escritorio y móvil con un deslizador, clona el repositorio y
+abre [`docs/comparador/index.html`](docs/comparador/index.html) en el navegador.*
+
+> **Estado: v0.2, experimental.** Probado en tres aplicaciones reales: una Django de unas 200 pantallas, una Flask
+> con Alpine.js y Bootstrap 5 de 85 y Baby Buddy (Django, 180 pantallas), esta de principio a fin sin nadie al
+> teclado. Lee [Lo que no hace](#lo-que-no-hace) antes de usarlo. Cambios: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -27,6 +35,7 @@ copia de tu repositorio. Te devuelven un informe con pruebas y las decisiones qu
 - [Primer uso, paso a paso](#primer-uso-paso-a-paso)
 - [Qué entregan los agentes](#qué-entregan-los-agentes)
 - [Seguridad: qué tocan y qué no](#seguridad-qué-tocan-y-qué-no)
+- [Sin nadie delante (`claude -p`)](#sin-nadie-delante-claude--p)
 - [Tiempo y coste](#tiempo-y-coste)
 - [Lo que no hace](#lo-que-no-hace)
 - [Códigos de salida de las herramientas](#códigos-de-salida-de-las-herramientas)
@@ -65,13 +74,15 @@ miden:
 
 ### Catálogo de estilos
 
-| Estilo | Aspecto |
-|---|---|
-| `cristal` | Vidrio esmerilado: barras y tarjetas translúcidas sobre un fondo tranquilo, en claro y oscuro |
-| `parte-de-ejercicio` | Aspecto de «parte de ejercicio» impreso: papel, filetes y cifras en monoespaciada |
+| Estilo | Aspecto | Claro | Oscuro |
+|---|---|---|---|
+| `cristal` | Vidrio esmerilado: barras y tarjetas translúcidas sobre formas suaves, monocromo | <a href="skills/estilista/estilos/cristal/muestra_claro.png"><img src="docs/img/estilos/cristal_claro.jpg" width="240" alt="estilo cristal, claro"></a> | <a href="skills/estilista/estilos/cristal/muestra_oscuro.png"><img src="docs/img/estilos/cristal_oscuro.jpg" width="240" alt="estilo cristal, oscuro"></a> |
+| `parte-de-ejercicio` | Consola de operador, solo oscuro: grafito por escalones, una sola tinta ocre de marcado, filetes de 1 px y cifras en monoespaciada | — | <a href="skills/estilista/estilos/parte-de-ejercicio/muestra_oscuro.png"><img src="docs/img/estilos/parte-de-ejercicio_oscuro.jpg" width="240" alt="estilo parte-de-ejercicio, oscuro"></a> |
+| `grafito` | **Nuevo en la v0.2.** Monocromo, sin color de acento: tarjetas perla que flotan sobre un degradado gris azulado y piezas de grafito casi negro. La pieza importante destaca invirtiendo claro y oscuro. Botones en píldora y títulos muy pesados y apretados. *En prueba: aún sin uso en producción* | <a href="skills/estilista/estilos/grafito/muestra_claro.png"><img src="docs/img/estilos/grafito_claro.jpg" width="240" alt="estilo grafito, claro"></a> | <a href="skills/estilista/estilos/grafito/muestra_oscuro.png"><img src="docs/img/estilos/grafito_oscuro.jpg" width="240" alt="estilo grafito, oscuro"></a> |
 
-Cada estilo tiene su ficha (`ficha.md`), su CSS y una muestra en vivo (`muestra.html`) en
-`claude/skills/estilista/estilos/`.
+Pulsa una vista para ver la muestra entera. Cada estilo tiene en `skills/estilista/estilos/` su ficha (`ficha.md`),
+con los valores, el contraste medido y cuándo **no** usarlo, su CSS y una muestra en vivo (`muestra.html`). Pregunta
+*«¿qué estilos tienes?»* y la estilista te enseña el catálogo.
 
 ---
 
@@ -110,26 +121,43 @@ Tres ideas sostienen todo el sistema:
 
 ## Instalación (Claude Code)
 
+**1. Los agentes, como plugin (recomendado).** Dentro de Claude Code (2.1.275 o posterior):
+
+```
+/plugin install frontend-manager --marketplace cestort/Python_Apps_Frontend_Manager
+```
+
+Desde la terminal es lo mismo: `claude plugin install frontend-manager --marketplace cestort/Python_Apps_Frontend_Manager`.
+En versiones anteriores, primero `/plugin marketplace add cestort/Python_Apps_Frontend_Manager` y después
+`/plugin install frontend-manager@python-apps-frontend-manager`. Luego `/reload-plugins` o reinicia Claude Code.
+
+Como plugin, todos los nombres llevan delante `frontend-manager:`: los agentes son `frontend-manager:revisor-ux`,
+`frontend-manager:verificador`, etc., y la guía del orquestador es `/frontend-manager:flujo-interfaz`. Se sigue
+pidiendo con palabras normales (*«revisa la UX con revisor-ux»*). Para actualizar: `claude plugin update frontend-manager`.
+
+**2. Python para las herramientas (una vez, para todos tus proyectos).**
+
+```bash
+python -m venv ~/frontend-manager-venv
+~/frontend-manager-venv/Scripts/python -m pip install playwright==1.62.0 pillow==13.0.0   # Linux/macOS: bin/python
+~/frontend-manager-venv/Scripts/python -m playwright install chromium
+```
+
+Cuando un agente necesite el Python con Playwright, dile dónde está la primera vez, por ejemplo: *«el Python de las
+herramientas es `C:/Users/yo/frontend-manager-venv/Scripts/python.exe`»*. El preparador lo apunta en el adaptador
+para las siguientes veces.
+
+**Alternativa: copiarlos a mano** (los nombres van sin prefijo):
+
 ```bash
 git clone https://github.com/cestort/Python_Apps_Frontend_Manager.git
 cd Python_Apps_Frontend_Manager
-
-# 1. Entorno de Python para las herramientas (uno para todos tus proyectos)
-python -m venv venv
-venv/Scripts/python -m pip install -r requisitos.txt      # Linux/macOS: venv/bin/python
-venv/Scripts/python -m playwright install chromium
-
-# 2. Agentes y skills, para tu usuario (todos los proyectos)
-cp claude/agents/*.md  ~/.claude/agents/
-cp -r claude/skills/*  ~/.claude/skills/
+cp agents/*.md  ~/.claude/agents/
+cp -r skills/*  ~/.claude/skills/
 ```
 
-Para un solo proyecto, cópialos en `<tu proyecto>/.claude/agents/` y `<tu proyecto>/.claude/skills/`. Reinicia
-Claude Code para que reconozca los agentes nuevos.
-
-Cuando un agente necesite el Python con Playwright, dile dónde está la primera vez, por ejemplo: *«el Python de las
-herramientas es `C:/herramientas/Python_Apps_Frontend_Manager/venv/Scripts/python.exe`»*. El preparador lo apunta en
-el adaptador para las siguientes veces.
+Para un solo proyecto, cópialos en `<tu proyecto>/.claude/agents/` y `<tu proyecto>/.claude/skills/`, y reinicia
+Claude Code. **No los instales de las dos formas a la vez**: tendrías cada agente repetido.
 
 ## Instalación (OpenCode)
 
@@ -144,7 +172,7 @@ cp -r opencode/paquete/skills/*  ~/.config/opencode/skills/
 - **En Windows,** fija Git Bash como shell en `opencode.json`: `"shell": "C:\\Program Files\\Git\\bin\\bash.exe"`.
   OpenCode usa por defecto PowerShell 5.1, y un `bash` a secas puede ser el de WSL.
 - **Para regenerarlo** después de cambiar la versión de Claude:
-  `python opencode/portar_opencode.py --origen claude --destino opencode/paquete`. Si un ancla del parche ya no
+  `python opencode/portar_opencode.py --origen . --destino opencode/paquete`. Si un ancla del parche ya no
   existe, falla en vez de producir un paquete desfasado.
 - **El modelo importa.** Con un modelo local (probado: Qwen3.6-35B por vLLM), las herramientas miden exactamente lo
   mismo, pero los informes inventaron cifras y el verificador fue complaciente. Con modelos locales, toma la salida
@@ -238,6 +266,47 @@ Todo se escribe en una carpeta de resultados fuera de tu repositorio, por ejempl
 
 ---
 
+## Sin nadie delante (`claude -p`)
+
+Puedes lanzar el proceso entero desde un guion y volver más tarde. Así se hizo la prueba con Baby Buddy. Importan tres
+cosas:
+
+1. **Que los agentes en segundo plano puedan durar.** En modo `-p`, Claude Code para las tareas en segundo plano 10
+   minutos después de cerrar el turno, y el revisor y el verificador tardan horas. Exporta antes
+   `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`.
+2. **Barreras alrededor del modo sin permisos.** Usa `--permission-mode bypassPermissions` solo con una lista de
+   denegaciones (`--settings barreras.json`): contenedores, `git push`, `gh`, matar procesos y escribir fuera de la
+   carpeta de trabajo.
+3. **Tus decisiones cierran el turno.** Cuando una decisión es tuya (qué hallazgos se arreglan, un estilo que choca
+   con tu documento de diseño), el orquestador termina su turno con la pregunta, las opciones y su recomendación. Tú
+   contestas con `--resume`.
+
+```bash
+export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0
+cd mi_app
+claude -p "Haz el proceso completo de interfaz en este proyecto (flujo-interfaz). Carpeta de trabajo: ../mi_app_interfaz." \
+  --permission-mode bypassPermissions --settings ../barreras.json --add-dir ../mi_app_interfaz \
+  --output-format stream-json --verbose > turno_1.jsonl
+# más tarde, contestando a su pregunta (el id de la sesión está en turno_1.jsonl):
+claude -p "Arregla de UX-01 a UX-05." --resume <session_id> --permission-mode bypassPermissions \
+  --settings ../barreras.json --add-dir ../mi_app_interfaz --output-format stream-json --verbose > turno_2.jsonl
+```
+
+Un `barreras.json` mínimo (ajusta las rutas):
+
+```json
+{"permissions": {"deny": [
+  "Bash(docker *)", "Bash(git push*)", "Bash(gh *)", "Bash(taskkill *)", "Bash(kill *)",
+  "Edit(//c/Users/yo/.claude/**)", "Edit(//c/Users/yo/otros_proyectos/**)"
+]}}
+```
+
+Un turno ha terminado cuando su fichero tiene un evento `result` con `num_turns` mayor que 0 (al retomar una sesión
+puede llegar antes un `result` vacío). Si llegas al límite de uso, el turno acaba con error: retómalo con *«sigue
+donde lo dejaste»*.
+
+---
+
 ## Tiempo y coste
 
 Un proceso completo sobre una aplicación mediana corre en segundo plano:
@@ -251,6 +320,11 @@ Un proceso completo sobre una aplicación mediana corre en segundo plano:
 
 La verificación añade alrededor de un **40 %**, y es lo que hace fiables las cifras. Gasta muchos tokens: con un plan
 de suscripción, un día entero de trabajo puede llegar a los límites de uso. Si pasa, lanza menos agentes a la vez.
+
+**Una pasada real.** Baby Buddy, sin nadie delante y de una vez (preparar 180 pantallas, revisar, arreglar 21
+hallazgos, cristal en 133 pantallas y una verificación después de cada paso, dos de las cuales devolvieron el
+trabajo): unas **12,5 horas** de reloj y unos **143 $** de uso equivalente a la API con un plan de suscripción, con
+tres paradas en el límite de 5 horas.
 
 ---
 
@@ -293,13 +367,15 @@ con `&&`.
 ## Estructura del repositorio
 
 ```
-claude/
-  agents/          las definiciones de los 5 agentes (Claude Code)
-  skills/          6 skills: preparador, revisor-ux, corrector-ux, estilista, verificador, flujo-interfaz
+.claude-plugin/    plugin.json y marketplace.json (lo que lee /plugin install)
+agents/            las definiciones de los 5 agentes (Claude Code)
+skills/            6 skills: preparador, revisor-ux, corrector-ux, estilista, verificador, flujo-interfaz
                    cada una con SKILL.md (instrucciones), LEEME.md (para personas) y herramientas/ (Python)
 opencode/
   paquete/         el mismo sistema generado para OpenCode V2 (PORTADO.md dice qué se tradujo)
   portar_opencode.py, parches/   el generador y su parche para la skill orquestadora
+docs/              comparador/ (deslizador antes/después de la pasada con Baby Buddy), img/ (imágenes del README),
+                   vistas_estilos.py (rehace las vistas de los estilos a partir de la muestra de cada uno)
 requisitos.txt     dependencias de Python de las herramientas
 LIMITACIONES.md    limitaciones conocidas, herramienta por herramienta
 ```
@@ -320,4 +396,4 @@ textos.
 [MIT](LICENSE). Puedes usarlo, modificarlo y compartirlo manteniendo el aviso de copyright.
 
 Las fuentes que acompañan al estilo `parte-de-ejercicio` conservan sus propias licencias (SIL Open Font License), que
-están junto a ellas en `claude/skills/estilista/estilos/parte-de-ejercicio/fonts/`.
+están junto a ellas en `skills/estilista/estilos/parte-de-ejercicio/fonts/`.

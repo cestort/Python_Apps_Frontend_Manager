@@ -12,6 +12,7 @@ Los estilos que la estilista sabe aplicar. Cada uno tiene su carpeta con:
 |---|---|---|---|---|
 | `cristal` | [Cristal](cristal/ficha.md): láminas de vidrio esmerilado sobre formas suaves, monocromo, en dos intensidades (armazón y lámina). Claro y oscuro | Paneles y aplicaciones de trabajo con barras; da profundidad sin color | Documentos para imprimir, lienzos que se exportan, pantallas que imitan otro medio, listados muy largos en equipos modestos | Probado (producción, noviembre de 2026) |
 | `parte-de-ejercicio` | [Parte de ejercicio](parte-de-ejercicio/ficha.md): grafito por escalones, papel, una sola tinta ocre de marcado, filetes de 1 px; rótulos en Archivo estrechada y cifras en JetBrains Mono; banda de contexto fija. **Solo oscuro** | Herramientas de operador y paneles densos (tablas, cronologías, formularios) en sesiones largas y salas en penumbra, donde el contexto activo debe verse siempre | Quien necesite tema claro; documentos para imprimir o lienzos que se exportan; pantallas que imitan otro medio; productos de consumo o marketing; sin poder servir las fuentes en local | Probado (producción, noviembre de 2026; catalogado el 29-11-2026) |
+| `grafito` | [Grafito](grafito/ficha.md): monocromo sin acento; superficies perla que flotan con sombras largas sobre un fondo gris azulado en degradado, y grafito casi negro; énfasis por inversión (la pieza destacada invierte claro/oscuro), botones en píldora, radios de 22–24 px, títulos grotescos muy pesados y apretados, cejas en mayúsculas espaciadas; color solo con significado. Claro (el de la referencia) y oscuro (derivado) | Paneles y aplicaciones de trabajo de densidad media (resúmenes con cifras, listados, fichas, formularios) que quieren un aspecto sobrio y «de producto» sin color de marca | Interfaces que necesitan un acento o un color de marca para orientarse; tablas muy densas o sesiones largas en penumbra (mejor `parte-de-ejercicio`); documentos para imprimir y lienzos que se exportan; pantallas que imitan otro medio; quien quiera vidrio (es `cristal`) | En prueba (catalogado el 01-12-2026 desde una referencia visual aportada por la persona; sin uso en producción) |
 
 ## Cómo se elige
 
@@ -44,7 +45,9 @@ añadirlo aquí.
    Haz las capturas (los temas que tenga y el móvil).
 5. **Añade la fila** a la tabla de arriba, con «cuándo no».
 6. Si el estilo enseñó una regla de oficio nueva, súmala a `referencias/oficio.md`.
-7. **Rehaz el paquete exportable**, si lo hay.
+7. **Rehaz las vistas del README:** `python docs/vistas_estilos.py` desde la raíz del repositorio, y añade la fila del
+   estilo en las tablas de `README.md` y `README.es.md`.
+8. **Rehaz el paquete exportable**, si lo hay.
 
 Un estilo del catálogo describe **el estilo**. **Cómo se aplica en cada proyecto** va en la ficha de ese proyecto,
 que se queda en su repositorio.

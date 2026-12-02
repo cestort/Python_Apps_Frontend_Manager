@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Buddy: antes y después</title>
+<meta name="description" content="Comparador con deslizador de la prueba de fuego de los agentes de interfaz sobre Baby Buddy: original frente a arreglos de UX y estilo cristal.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --pagina: #f4f4f7;
+    --panel: #ffffff;
+    --tinta: #16171c;
+    --suave: #5a5d68;
+    --filete: #d9dae1;
+    --activo-fondo: #16171c;
+    --activo-tinta: #ffffff;
+    --foco: #2457c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --pagina: #0f1013;
+      --panel: #1a1b20;
+      --tinta: #eeeff3;
+      --suave: #a5a7b1;
+      --filete: #30323a;
+      --activo-fondo: #eeeff3;
+      --activo-tinta: #111216;
+      --foco: #8db1ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --pagina: #0f1013;
+    --panel: #1a1b20;
+    --tinta: #eeeff3;
+    --suave: #a5a7b1;
+    --filete: #30323a;
+    --activo-fondo: #eeeff3;
+    --activo-tinta: #111216;
+    --foco: #8db1ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--pagina);
+    color: var(--tinta);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .entradilla { color: var(--suave); max-width: 72ch; margin: 0 0 4px; }
+  .entradilla code { font-size: 13px; }
+  .controles {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end;
+    margin: 22px 0 14px;
+  }
+  label.rotulo, .rotulo { display: block; font-size: 12px; font-weight: 600; color: var(--suave); margin-bottom: 4px; }
+  select {
+    font: inherit; color: var(--tinta); background: var(--panel);
+    border: 1px solid var(--filete); border-radius: 10px; padding: 8px 12px; min-width: 240px; min-height: 40px;
+  }
+  .segmentos { display: inline-flex; border: 1px solid var(--filete); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .segmentos button {
+    font: inherit; font-weight: 600; color: var(--tinta); background: transparent;
+    border: 0; border-radius: 999px; padding: 6px 16px; min-height: 34px; cursor: pointer;
+  }
+  .segmentos button[aria-pressed="true"] { background: var(--activo-fondo); color: var(--activo-tinta); }
+  select:focus-visible, button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+  .marco {
+    position: relative; margin: 0 auto; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--filete); background: #000; user-select: none; touch-action: pan-y;
+    max-width: 100%;
+  }
+  .marco[data-variante="movil"] { max-width: 390px; }
+  .marco img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .marco .antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  .linea {
+    position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none;
+  }
+  .asa {
+    position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px;
+    border-radius: 50%; background: #fff; border: 2px solid #111216;
+    display: grid; place-items: center; color: #111216;
+  }
+  .marco:has(input:focus-visible) .asa { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .etiqueta {
+    position: absolute; bottom: 12px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(15,17,21,.88); color: #f2f3f6; font-size: 13px; font-weight: 600; pointer-events: none;
+  }
+  .etiqueta.izq { left: 12px; }
+  .etiqueta.der { right: 12px; }
+  .marco input[type="range"] {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
+  }
+  .ayuda { color: var(--suave); font-size: 13px; margin: 10px 0 0; text-align: center; }
+  .notas {
+    margin-top: 28px; padding: 18px 20px; border: 1px solid var(--filete); border-radius: 14px; background: var(--panel);
+  }
+  .notas h2 { font-size: 16px; margin: 0 0 8px; }
+  .notas ul { margin: 0; padding-left: 20px; }
+  .notas li { margin: 4px 0; }
+  .en { color: var(--suave); font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .segmentos button { transition: background-color .15s ease, color .15s ease; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Baby Buddy: antes y después</h1>
+  <p class="entradilla">Prueba de fuego de los agentes de interfaz sobre <a href="https://github.com/babybuddy/babybuddy">Baby Buddy</a>
+    (Django). A la izquierda, el original (<code>1638cfb0</code>). A la derecha, el final (<code>4290d775</code>): 28 commits de arreglos de UX
+    verificados y el estilo <code>cristal</code> en 133 pantallas. Las dos versiones muestran los mismos datos inventados.</p>
+  <p class="entradilla en" lang="en">Left: the original app. Right: after the agents' verified UX fixes and the glass style. Same fake data on both sides.</p>
+
+  <div class="controles">
+    <div>
+      <label class="rotulo" for="pantalla">Pantalla</label>
+      <select id="pantalla"></select>
+    </div>
+    <div>
+      <span class="rotulo" id="rotulo-vista">Vista</span>
+      <div class="segmentos" role="group" aria-labelledby="rotulo-vista">
+        <button type="button" data-variante="escritorio" aria-pressed="true">Escritorio · 1440 px</button>
+        <button type="button" data-variante="movil" aria-pressed="false">Móvil · 390 px</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marco" id="marco" data-variante="escritorio" style="--pos: 50%">
+    <img class="despues" id="img-despues" alt="" width="1440" height="900">
+    <img class="antes" id="img-antes" alt="" width="1440" height="900">
+    <div class="linea"><div class="asa" aria-hidden="true">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><path d="M0 6l5-5v10zM18 6l-5 5V1z"/></svg>
+    </div></div>
+    <span class="etiqueta izq">Original</span>
+    <span class="etiqueta der">Final</span>
+    <input type="range" id="deslizador" min="0" max="100" value="50" step="1"
+           aria-label="Reparto entre original y final" aria-valuetext="50 % original">
+  </div>
+  <p class="ayuda">Arrastra la línea o usa las flechas del teclado. <span lang="en">Drag the line or use the arrow keys.</span></p>
+
+  <section class="notas">
+    <h2>Qué mirar</h2>
+    <ul>
+      <li><strong>Arreglos de UX (lo que se ve):</strong> cabeceras de tarjeta y texto rojo con contraste suficiente
+        (223 casos de contraste → 0), los lápices de editar visibles, la opción activa de los menús legible (1,72 → 15,09)
+        y el menú «Timers» entero en pantallas medianas.</li>
+      <li><strong>Arreglos de UX (lo que no se ve en una captura):</strong> 739 controles sin nombre accesible → 0, menús
+        y diálogos que se usan con el teclado, y nada de lo que envían los formularios cambia.</li>
+      <li><strong>Cristal:</strong> fondo de formas suaves, barra de vidrio con velo y tarjetas en lámina con radio 16.
+        En el tema oscuro de Baby Buddy el efecto es discreto.</li>
+      <li>Las horas relativas («4062 hours ago») cambian porque las capturas se hicieron en momentos distintos; no es un cambio de los agentes.</li>
+      <li>En total, los casos que detecta el revisor bajan de 11 512 a 10 295; las 572 pruebas del proyecto pasan, y el
+        verificador devolvió el trabajo dos veces antes de darlo por bueno.</li>
+      <li>Sin comprobar: que compilar con gulp dé lo mismo que el CSS escrito a mano (la lección O39 sale de aquí),
+        el rendimiento del vidrio en equipos modestos y un lector de pantalla real.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(() => {
+  const PANTALLAS = [
+    ["dashboard__dashboard_child", "Panel del niño"],
+    ["core__feeding_list", "Lista de tomas"],
+    ["core__feeding_add", "Nueva toma (formulario)"],
+    ["core__sleep_list", "Lista de sueños"],
+    ["core__timeline__dia_con_datos", "Cronología del día"],
+    ["reports__report_feeding_amounts_child", "Informe de cantidades"],
+    ["core__note_add", "Nueva nota"],
+    ["core__feeding_delete", "Borrar una toma"],
+    ["babybuddy__user_settings", "Ajustes de usuario"],
+    ["babybuddy__welcome", "Bienvenida"],
+    ["babybuddy__login__anonimo", "Acceso"],
+    ["errores__404", "Página no encontrada (404)"],
+  ];
+  const TAM = { escritorio: [1440, 900], movil: [390, 844] };
+  const sel = document.getElementById("pantalla");
+  const marco = document.getElementById("marco");
+  const antes = document.getElementById("img-antes");
+  const despues = document.getElementById("img-despues");
+  const rango = document.getElementById("deslizador");
+  const botones = document.querySelectorAll(".segmentos button");
+  let variante = "escritorio";
+
+  for (const [clave, nombre] of PANTALLAS) sel.add(new Option(nombre, clave));
+
+  function pintar() {
+    const clave = sel.value;
+    const nombre = sel.options[sel.selectedIndex].text;
+    const [w, h] = TAM[variante];
+    marco.dataset.variante = variante;
+    for (const [img, lado, texto] of [[antes, "antes", "original"], [despues, "despues", "final"]]) {
+      img.width = w; img.height = h;
+      img.src = `img/${clave}__${variante}__${lado}.webp`;
+      img.alt = `${nombre}, ${texto}, ${variante === "movil" ? "móvil" : "escritorio"}`;
+    }
+  }
+  function mover(v) {
+    marco.style.setProperty("--pos", v + "%");
+    rango.setAttribute("aria-valuetext", `${v} % original`);
+  }
+  sel.addEventListener("change", pintar);
+  rango.addEventListener("input", () => mover(rango.value));
+  botones.forEach(b => b.addEventListener("click", () => {
+    variante = b.dataset.variante;
+    botones.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    pintar();
+  }));
+  pintar();
+  mover(rango.value);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "frontend-manager",
+  "version": "0.2.0",
+  "description": "AI agents that review UX, fix and restyle Django/Flask apps, with an independent verifier that re-measures every claim. / Agentes que revisan la UX, corrigen y dan estilo a apps Django/Flask, con un verificador que vuelve a medir cada cifra.",
+  "author": {
+    "name": "cestort",
+    "url": "https://github.com/cestort"
+  },
+  "homepage": "https://github.com/cestort/Python_Apps_Frontend_Manager",
+  "repository": "https://github.com/cestort/Python_Apps_Frontend_Manager",
+  "license": "MIT",
+  "keywords": [
+    "django",
+    "flask",
+    "ux",
+    "accessibility",
+    "wcag",
+    "ui-review",
+    "playwright",
+    "design-system",
+    "jinja2"
+  ]
+}

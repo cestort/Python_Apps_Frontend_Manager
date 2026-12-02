@@ -172,3 +172,33 @@ respuesta por `<body>` pasa en vacío. Pon el interruptor en `<html>` (las regla
 en el contenedor del módulo. Antes del primer cambio, busca `"<body` y `"<html` en las pruebas, y córrelas **justo
 después** de poner el interruptor. Caso: la misma aplicación Flask (29-11-2026), una prueba de visibilidad rota por `<body
 data-cristal>`; se supo 50 minutos después, al final.
+
+**O36 · Inversión claro/oscuro: cambia `color-scheme` en la pieza y vuelve a pedir `color`.** Si las superficies y la
+tinta van en `light-dark()` dentro de variables sin registrar, la variable se resuelve donde se usa: basta poner el
+esquema contrario en la pieza invertida para que todo lo de dentro (tinta, botones, campos, avisos) se invierta, sin un
+segundo juego de variables. Dos trampas: la propiedad `color` se hereda **ya resuelta**, así que cada superficie
+invertida tiene que volver a declarar `color: var(--tinta)`; y las sombras dependen de la página, no de la pieza, así
+que no van en `light-dark()` (si no, una tarjeta oscura sobre página clara se lleva la sombra del tema oscuro): van
+en variables que cambian con el tema de la página. Caso: estilo `grafito` del catálogo (01-12-2026).
+
+**O37 · Las reglas de elemento de un estilo van en `:where()`.** Un `.x a { color: inherit }` pesa (0,1,1) y gana a
+`.x-boton` (0,1,0): un botón que es un enlace (`<a class="x-boton">`) pierde su letra. En la tarjeta invertida de la
+muestra de `grafito` (01-12-2026), «Revisar ahora» salió blanco sobre blanco. Con `:where(.x) a` (0,0,1) gana la
+clase del botón. Vale para todo lo que el estilo pone a etiquetas sueltas (`a`, `button`, `input`, `table`).
+
+**O38 · Un título con interlineado muy apretado tapa lo de encima.** Con `line-height` por debajo de la altura de la
+fuente (1,02 en una grotesca negra), la caja del texto sobresale unos 9 px por arriba y por abajo: el navegador la usa
+para el clic y los medidores la ven encima de la ceja, que queda «tapada» y sin medir (en la muestra de `grafito`,
+01-12-2026, la ceja de la cabecera salió como no evaluable en `auditar.py` y no apareció en `contraste.py`). Deja un
+margen de al menos la mitad de esa diferencia entre el título y lo que tiene encima, y comprueba con
+`elementFromPoint` en las cuatro esquinas de la pieza de arriba.
+
+**O39 · Si el proyecto compila su CSS, se compila: el compilado no se escribe a mano.** Con Sass, gulp, webpack o
+similar, el CSS que sirve la página es un producto. Si cambias la fuente y copias «lo mismo» a mano en el compilado,
+lo que mides es tu copia, no lo que dará la compilación: la siguiente compilación del dueño puede cambiar el aspecto
+sin que nadie lo haya medido. Antes de cambiar nada, mira `COMO_ARRANCAR.md` (el preparador apunta si hay compilación,
+con qué orden y si quedó instalada): el cambio va en la fuente, se compila con la orden del proyecto y se mide lo
+compilado. Si no se puede compilar en la máquina, dilo en el informe como decisión de la persona («compilado escrito a
+mano: hay que compilar y volver a medir») y no lo des por terminado. Caso: cristal en una aplicación Django con
+Bootstrap compilado por gulp (02-12-2026): sin Sass ni gulp instalados, se cambiaron los `.scss` y se escribió a mano
+el mismo cambio en el `app.css` compilado, sin poder comprobar que la compilación da lo mismo.

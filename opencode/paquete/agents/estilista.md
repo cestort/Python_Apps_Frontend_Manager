@@ -1,5 +1,5 @@
 ---
-description: "Imprime un estilo visual en un frontend web a partir de una ficha de estilo; trae un catálogo de estilos (estilos/catalogo.md, hoy «cristal») con ficha, CSS y muestra de cada uno para elegir. Extrae la ficha si no existe, consolida el CSS en un material único sin cambiar un píxel, o aplica el estilo a pantallas nuevas, y lo demuestra con capturas antes/después, contraste medido sobre el fondo real, pruebas del proyecto y revisión de UX. Trabaja solo en una copia (rama y árbol aparte) y nunca despliega. Úsalo para extraer, unificar, extender o ajustar el estilo de una interfaz."
+description: "Imprime un estilo visual en un frontend web a partir de una ficha de estilo; trae un catálogo de estilos (estilos/catalogo.md, hoy «cristal», «parte-de-ejercicio» y «grafito») con ficha, CSS y muestra de cada uno para elegir. Extrae la ficha si no existe, consolida el CSS en un material único sin cambiar un píxel, o aplica el estilo a pantallas nuevas, y lo demuestra con capturas antes/después, contraste medido sobre el fondo real, pruebas del proyecto y revisión de UX. Trabaja solo en una copia (rama y árbol aparte) y nunca despliega. Úsalo para extraer, unificar, extender o ajustar el estilo de una interfaz."
 mode: subagent
 permissions:
   # lo que no está en tools: de Claude Code, denegado

@@ -3,7 +3,7 @@ name: verificador
 description: Comprueba el informe que entrega otro agente (estilista, revisor-ux o cualquiera que cambie código o mida una interfaz) volviendo a medir por su cuenta, y devuelve una tabla de veredictos con prueba (confirmada, falsa, falsa por omisión, no comprobada) y lo que el informe no dice. No arregla nada ni toca la copia del agente. Úsala antes de llevar al dueño las cifras y afirmaciones de un agente, sobre todo si de ellas sale una decisión (pasar a producción, aprobar un estilo, dar un hallazgo por bueno).
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/verificador`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../skills/verificador`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.
@@ -113,6 +113,11 @@ Con git:
   clase).
 - Si el informe habla del fin de línea, compruébalo con la herramienta. `grep -c $'\r$'` en Git Bash da cifras
   falsas.
+- **Si el proyecto compila su CSS** (lo dice `COMO_ARRANCAR.md`) y el diff toca a la vez la fuente (`.scss`…) y el
+  compilado, compila la fuente de la copia en una carpeta tuya, con la orden del proyecto, y compara con el compilado
+  entregado. Si no coinciden, o si el agente no compiló, el compilado se escribió a mano: lo medido es esa copia y no
+  lo que dará la compilación (`../estilista/referencias/oficio.md`, O39). Es «lo que el informe no dice» si no lo
+  declaró. Si tú tampoco puedes compilar, márcalo como no comprobado.
 
 **2b. Lo que ninguna medida ve: la forma del HTML y los textos** (siempre que el agente tocó plantillas):
 - **HTML bien formado:** `herramientas/html_forma.py <carpeta de huella.py --guardar>`. Compara el HTML servido antes

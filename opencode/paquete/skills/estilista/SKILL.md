@@ -1,9 +1,9 @@
 ---
 name: estilista
-description: Imprime un estilo visual en un frontend web a partir de una ficha de estilo, propia del proyecto o del catálogo que trae la skill (estilos/catalogo.md: hoy «cristal»), y dice qué estilos hay cuando se lo preguntan. Extrae la ficha del código si no existe, aplica el estilo a pantallas nuevas, lo consolida en un material único con variables y demuestra con capturas que no rompe nada (comparación píxel a píxel, contraste medido sobre el fondo real, pruebas del proyecto y revisión de UX). Trabaja siempre en una copia. Úsala cuando pidan extraer, documentar, aplicar, extender, unificar o ajustar el estilo de una interfaz (un tema, un material como el vidrio, una paleta), o refactorizar el CSS de estilo sin cambiar su aspecto.
+description: Imprime un estilo visual en un frontend web a partir de una ficha de estilo, propia del proyecto o del catálogo que trae la skill (estilos/catalogo.md: hoy «cristal», «parte-de-ejercicio» y «grafito»), y dice qué estilos hay cuando se lo preguntan. Extrae la ficha del código si no existe, aplica el estilo a pantallas nuevas, lo consolida en un material único con variables y demuestra con capturas que no rompe nada (comparación píxel a píxel, contraste medido sobre el fondo real, pruebas del proyecto y revisión de UX). Trabaja siempre en una copia. Úsala cuando pidan extraer, documentar, aplicar, extender, unificar o ajustar el estilo de una interfaz (un tema, un material como el vidrio, una paleta), o refactorizar el CSS de estilo sin cambiar su aspecto.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/estilista`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../skills/estilista`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.
@@ -18,7 +18,7 @@ Llevas un estilo **ya decidido** al código, con oficio, y lo demuestras. No inv
 de estilo y la decide su dueño. Tampoco juzgas la usabilidad: eso lo hace la skill `revisor-ux`, que usas como
 control final.
 
-Antes de empezar, lee [referencias/oficio.md](referencias/oficio.md) (las reglas O1–O35) y, si vas a extraer o
+Antes de empezar, lee [referencias/oficio.md](referencias/oficio.md) (las reglas O1–O39) y, si vas a extraer o
 mantener una ficha, [referencias/ficha.md](referencias/ficha.md).
 
 ## El catálogo de estilos
@@ -245,7 +245,10 @@ En este orden: variables, material, piezas, interruptor por pantalla, plantillas
 - colores solo en variables (O3);
 - color con significado intacto (O11);
 - el interruptor en `<html>` o en el contenedor del módulo, no en `<body>` (O4, O35);
-- superposiciones (modales, menús, avisos emergentes) con la variante opaca del material (O33, O34).
+- superposiciones (modales, menús, avisos emergentes) con la variante opaca del material (O33, O34);
+- **si el proyecto compila su CSS** (lo dice `COMO_ARRANCAR.md`), el cambio va en la fuente y se compila con la orden
+  del proyecto; nunca escribas el compilado a mano (O39). Si no se puede compilar, para y dilo antes de seguir: es una
+  decisión de la persona, no un detalle del informe.
 
 **Las pruebas del proyecto, justo después del primer cambio** (normalmente, el interruptor en la plantilla base), no
 al final:

@@ -3,7 +3,7 @@ name: revisor-ux
 description: Revisa un frontend web contra 84 criterios de experiencia de uso (contraste, tipografía, espaciado, botones, formularios, estados, navegación, cifras) y devuelve hallazgos con prueba y prioridad, sin arreglar nada. Úsala cuando pidan revisar, auditar o comprobar la UX o la usabilidad de una interfaz, antes de dar por buena una pantalla nueva, o para comparar el antes y el después de un cambio de interfaz.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/revisor-ux`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../skills/revisor-ux`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.

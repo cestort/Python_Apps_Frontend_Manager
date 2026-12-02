@@ -11,8 +11,16 @@ frontend. You ask in plain words: *"review the UX of my app"*, *"fix findings 1,
 style"*. The agents measure real pages in a real browser, work on a copy of your repository, and hand you a report
 with evidence and the decisions that are yours to make.
 
-> **Status: v0.1, experimental.** Tested on two real apps: a Django app with about 200 screens and a Flask app with
-> Alpine.js and Bootstrap 5 with 85 screens. Read [What it does not do](#what-it-does-not-do) before you use it.
+![Baby Buddy, before and after: a slider sweeps from the original app to the version with the agents' UX fixes and the glass style](docs/img/babybuddy_antes_despues.gif)
+
+*[Baby Buddy](https://github.com/babybuddy/babybuddy), an open-source Django app: the original on the left, and on the
+right after 21 verified UX fixes and the `cristal` style, done by the agents in one unattended run. To compare 12
+screens on desktop and mobile with a slider, clone the repository and open
+[`docs/comparador/index.html`](docs/comparador/index.html) in your browser.*
+
+> **Status: v0.2, experimental.** Tested on three real apps: a Django app with about 200 screens, a Flask app with
+> Alpine.js and Bootstrap 5 with 85 screens, and Baby Buddy (Django, 180 screens), run end to end without a person at
+> the keyboard. Read [What it does not do](#what-it-does-not-do) before you use it. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -26,6 +34,7 @@ with evidence and the decisions that are yours to make.
 - [First use, step by step](#first-use-step-by-step)
 - [What the agents deliver](#what-the-agents-deliver)
 - [Safety: what they touch and what they don't](#safety-what-they-touch-and-what-they-dont)
+- [Running unattended (`claude -p`)](#running-unattended-claude--p)
 - [Time and cost](#time-and-cost)
 - [What it does not do](#what-it-does-not-do)
 - [Exit codes of the tools](#exit-codes-of-the-tools)
@@ -57,12 +66,15 @@ not from the model.**
 
 ### Style catalogue
 
-| Style | Look |
-|---|---|
-| `cristal` | Frosted glass: translucent bars and cards over a calm background, light and dark mode |
-| `parte-de-ejercicio` | A printed "exercise report" look: paper, ruled lines, monospaced figures |
+| Style | Look | Light | Dark |
+|---|---|---|---|
+| `cristal` | Frosted glass: translucent bars and cards over soft shapes, monochrome | <a href="skills/estilista/estilos/cristal/muestra_claro.png"><img src="docs/img/estilos/cristal_claro.jpg" width="240" alt="cristal style, light"></a> | <a href="skills/estilista/estilos/cristal/muestra_oscuro.png"><img src="docs/img/estilos/cristal_oscuro.jpg" width="240" alt="cristal style, dark"></a> |
+| `parte-de-ejercicio` | Operator console, dark only: graphite steps, one ochre marking ink, 1 px rules, monospaced figures | — | <a href="skills/estilista/estilos/parte-de-ejercicio/muestra_oscuro.png"><img src="docs/img/estilos/parte-de-ejercicio_oscuro.jpg" width="240" alt="parte-de-ejercicio style, dark"></a> |
+| `grafito` | **New in v0.2.** Monochrome with no accent colour: pearl cards floating on a blue-grey gradient and near-black graphite pieces. The important piece stands out by inverting light and dark. Pill buttons, very heavy tight headings. *On trial: not used in production yet* | <a href="skills/estilista/estilos/grafito/muestra_claro.png"><img src="docs/img/estilos/grafito_claro.jpg" width="240" alt="grafito style, light"></a> | <a href="skills/estilista/estilos/grafito/muestra_oscuro.png"><img src="docs/img/estilos/grafito_oscuro.jpg" width="240" alt="grafito style, dark"></a> |
 
-Each style has a card (`ficha.md`), its CSS and a live sample (`muestra.html`) in `claude/skills/estilista/estilos/`.
+Click a preview to see the whole sample. Each style has a card (`ficha.md`) with its values, measured contrast and
+when **not** to use it, its CSS and a live sample (`muestra.html`) in `skills/estilista/estilos/`. Ask *"what styles
+do you have?"* and the stylist shows you the catalogue.
 
 ---
 
@@ -100,26 +112,43 @@ Three ideas carry the whole system:
 
 ## Installation (Claude Code)
 
+**1. The agents, as a plugin (recommended).** Inside Claude Code (2.1.275 or later):
+
+```
+/plugin install frontend-manager --marketplace cestort/Python_Apps_Frontend_Manager
+```
+
+From a terminal it is the same: `claude plugin install frontend-manager --marketplace cestort/Python_Apps_Frontend_Manager`.
+On older versions, first `/plugin marketplace add cestort/Python_Apps_Frontend_Manager`, then
+`/plugin install frontend-manager@python-apps-frontend-manager`. Run `/reload-plugins` or restart Claude Code.
+
+As a plugin, every name carries the `frontend-manager:` prefix: the agents are `frontend-manager:revisor-ux`,
+`frontend-manager:verificador` and so on, and the orchestrator guide is `/frontend-manager:flujo-interfaz`. You still
+ask in plain words (*"review the UX with revisor-ux"*). To update: `claude plugin update frontend-manager`.
+
+**2. Python for the tools (once, for all your projects).**
+
+```bash
+python -m venv ~/frontend-manager-venv
+~/frontend-manager-venv/Scripts/python -m pip install playwright==1.62.0 pillow==13.0.0   # Linux/macOS: bin/python
+~/frontend-manager-venv/Scripts/python -m playwright install chromium
+```
+
+When an agent needs Python with Playwright, tell it where it is the first time, for example: *"the Python for the
+tools is `C:/Users/me/frontend-manager-venv/Scripts/python.exe`"*. The preparer writes it into the adapter for the
+next runs.
+
+**Alternative: copy by hand** (no prefix in the names):
+
 ```bash
 git clone https://github.com/cestort/Python_Apps_Frontend_Manager.git
 cd Python_Apps_Frontend_Manager
-
-# 1. Python environment for the tools (one for all your projects)
-python -m venv venv
-venv/Scripts/python -m pip install -r requisitos.txt      # Linux/macOS: venv/bin/python
-venv/Scripts/python -m playwright install chromium
-
-# 2. Agents and skills, for your user (all projects)
-cp claude/agents/*.md  ~/.claude/agents/
-cp -r claude/skills/*  ~/.claude/skills/
+cp agents/*.md  ~/.claude/agents/
+cp -r skills/*  ~/.claude/skills/
 ```
 
 To install for one project only, copy them to `<your project>/.claude/agents/` and `<your project>/.claude/skills/`
-instead. Restart Claude Code so it registers the new agents.
-
-When an agent needs Python with Playwright, tell it where it is the first time, for example: *"the Python for the
-tools is `C:/tools/Python_Apps_Frontend_Manager/venv/Scripts/python.exe`"*. The preparer writes it into the adapter
-for the next runs.
+instead, and restart Claude Code. **Don't install both ways at once**: you would get every agent twice.
 
 ## Installation (OpenCode)
 
@@ -135,7 +164,7 @@ cp -r opencode/paquete/skills/*  ~/.config/opencode/skills/
   `"shell": "C:\\Program Files\\Git\\bin\\bash.exe"`. By default OpenCode uses PowerShell 5.1, and a bare `bash` may
   be WSL.
 - **To regenerate it** after changing the Claude version:
-  `python opencode/portar_opencode.py --origen claude --destino opencode/paquete`. It fails, rather than producing
+  `python opencode/portar_opencode.py --origen . --destino opencode/paquete`. It fails, rather than producing
   a stale package, if a patch anchor no longer exists.
 - **Choice of model.** With a local model (tested: Qwen3.6-35B through vLLM) the tools measure exactly the same, but
   the reports invented figures and the verifier was too lenient. With local models, treat the output as a draft for
@@ -216,6 +245,45 @@ Everything is written to a results folder outside your repository, for example `
 
 ---
 
+## Running unattended (`claude -p`)
+
+You can launch the whole process from a script and come back later. That is how the Baby Buddy test ran. Three
+things matter:
+
+1. **Let the background agents live.** In `-p` mode, Claude Code stops background tasks 10 minutes after the turn
+   ends, and the reviewer and the verifier run for hours. Export `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` first.
+2. **Put fences around bypass mode.** Use `--permission-mode bypassPermissions` only with a deny list
+   (`--settings fences.json`): containers, `git push`, `gh`, killing processes, and writing outside the work folder.
+3. **Your decisions end the turn.** When a decision is yours (which findings to fix, a style that clashes with your
+   design document), the orchestrator ends its turn with the question, the options and its recommendation. You
+   answer with `--resume`.
+
+```bash
+export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0
+cd my_app
+claude -p "Run the full interface process on this project (flujo-interfaz). Work folder: ../my_app_interfaz." \
+  --permission-mode bypassPermissions --settings ../fences.json --add-dir ../my_app_interfaz \
+  --output-format stream-json --verbose > turn_1.jsonl
+# later, answering its question (the session id is in turn_1.jsonl):
+claude -p "Fix UX-01 to UX-05." --resume <session_id> --permission-mode bypassPermissions \
+  --settings ../fences.json --add-dir ../my_app_interfaz --output-format stream-json --verbose > turn_2.jsonl
+```
+
+A minimal `fences.json` (adapt the paths):
+
+```json
+{"permissions": {"deny": [
+  "Bash(docker *)", "Bash(git push*)", "Bash(gh *)", "Bash(taskkill *)", "Bash(kill *)",
+  "Edit(//c/Users/me/.claude/**)", "Edit(//c/Users/me/other_projects/**)"
+]}}
+```
+
+A turn has finished when its file has a `result` event with `num_turns` greater than 0 (a resumed session can emit an
+empty `result` first). If you hit the usage limit, the turn ends with an error: resume with *"carry on where you left
+off"*.
+
+---
+
 ## Time and cost
 
 A full process on a mid-size app runs in the background:
@@ -229,6 +297,10 @@ A full process on a mid-size app runs in the background:
 
 Verification adds about **40 %**, and it is what makes the figures trustworthy. It uses many tokens: on a
 subscription plan, a full day of work can reach the usage limits. Run fewer agents in parallel if that happens.
+
+**A real run.** Baby Buddy, unattended, everything in one go (prepare 180 screens, review, fix 21 findings, glass on 133
+screens, and a verification after each step, two of which sent the work back): about **12.5 hours** of wall time and
+about **US$143** of API-equivalent usage on a subscription plan, with three stops at the 5-hour usage limit.
 
 ---
 
@@ -267,13 +339,15 @@ All the tools follow the same convention, so a script can trust them:
 ## Repository layout
 
 ```
-claude/
-  agents/          the 5 agent definitions (Claude Code)
-  skills/          6 skills: preparador, revisor-ux, corrector-ux, estilista, verificador, flujo-interfaz
+.claude-plugin/    plugin.json and marketplace.json (what /plugin install reads)
+agents/            the 5 agent definitions (Claude Code)
+skills/            6 skills: preparador, revisor-ux, corrector-ux, estilista, verificador, flujo-interfaz
                    each one has SKILL.md (instructions), LEEME.md (for people) and herramientas/ (Python tools)
 opencode/
   paquete/         the same system generated for OpenCode V2 (PORTADO.md says what was translated)
   portar_opencode.py, parches/   the generator and its patch for the orchestrator skill
+docs/              comparador/ (before/after slider of the Baby Buddy run), img/ (README images),
+                   vistas_estilos.py (rebuilds the style previews from each style's sample)
 requisitos.txt     Python dependencies of the tools
 LIMITACIONES.md    known limitations, tool by tool
 ```
@@ -293,4 +367,4 @@ language. The adapter's `IDIOMA` (or the page's `lang`) sets which language the 
 [MIT](LICENSE). You can use, modify and share it, keeping the copyright notice.
 
 The fonts bundled with the `parte-de-ejercicio` style keep their own licenses (SIL Open Font License), included next
-to them in `claude/skills/estilista/estilos/parte-de-ejercicio/fonts/`.
+to them in `skills/estilista/estilos/parte-de-ejercicio/fonts/`.

@@ -3,7 +3,7 @@ name: preparador
 description: Deja un proyecto web listo para que lo trabajen los agentes de interfaz (revisor-ux, estilista, verificador). Lo reconoce, lo arranca aislado (entorno propio, base de datos de usar y tirar, sin servicios externos), siembra datos inventados, saca la lista de pantallas comprobadas y cómo se entra, escribe el adaptador y lo prueba; deja instaladas y medidas las pruebas del proyecto; al final, si se pide, lo limpia todo. Sirve para Django y para Flask. No modifica el repositorio del proyecto. Úsala cuando haya que revisar, aplicar un estilo o verificar sobre un proyecto que todavía no tiene adaptador, o para rehacer la preparación.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/preparador`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../skills/preparador`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.
@@ -65,6 +65,9 @@ Apunta la hora de inicio y la de cada paso: el informe dice cuánto llevó.
 - **lo que escribe dentro del repositorio** (rutas junto a `__file__`, ficheros abiertos en el directorio actual,
   lo que el `.gitignore` reconoce como datos);
 - las bases de plantillas y sus cargadores (prefijos, temas, blueprints);
+- **si el CSS o el JS se compilan** (Sass, gulp, webpack, Vite, PostCSS): dónde está la fuente, la orden que compila
+  (`npm run …`, `gulp build`), dónde deja el resultado y si ese resultado está en el repositorio. `reconocer.py` lista
+  los `scripts` de `package.json`; míralo tú en `gulpfile.js` o la configuración del empaquetador;
 - **los temas, con prueba:** sigue `prefers-color-scheme` (claro y oscuro), tema fijo en `<html>` (solo oscuro) o
   botón manual (el esquema del navegador no lo cambia). `navbar-dark` o `bg-dark` no dicen nada del tema de la
   página. Mira `temas_por_base`: dos bases distintas son dos ámbitos;
@@ -146,6 +149,16 @@ los lleva y no hace falta instalarlos en él. Si no hay ninguno, un venv propio 
   `${VAR:-defecto}`. Lo que el proyecto lea **al importar su configuración** (en la prueba: `SECRET_KEY`, `DATABASE_URL`,
   `UPLOAD_FOLDER`, `LOG_FOLDER`) va aquí, no solo en la clase de ajustes. Con `PYTHONDONTWRITEBYTECODE=1`.
 - **Migraciones aplicadas** (en Flask, las crea la app al arrancar o `flask db upgrade`; compruébalo).
+- **La compilación del CSS, si la hay.** Los agentes que cambian estilos (estilista y corrector) tienen que compilar,
+  no escribir el compilado a mano (`../estilista/referencias/oficio.md`, O39). Déjala lista:
+  - Node: el que ya haya en la máquina (sin tocar sus paquetes globales) o uno propio en la carpeta de trabajo;
+  - `npm ci` (o lo que pida el proyecto) **en la copia de las pruebas**, no en el repositorio: deja `node_modules`;
+  - compila allí con la orden del proyecto y compara la huella (`sha256`) del CSS compilado antes y después. Si no da
+    lo mismo que lo que hay en el repositorio, ese es el punto de partida: dilo, con los ficheros que cambian;
+  - apunta en `COMO_ARRANCAR.md` cómo compila un agente en su copia: `npm ci` allí, o una unión de directorio a
+    `node_modules` de la copia de las pruebas (`cmd /c mklink /J`), y la orden exacta.
+  Si no se puede instalar (sin Node, sin red, una dependencia nativa que no compila), dilo **arriba** en la entrega: la
+  estilista y el corrector no podrán compilar y su trabajo quedará pendiente de compilar y volver a medir.
 
 ### 3. Sembrar
 
@@ -294,6 +307,8 @@ comprobar o sin sondear (manda sobre el 1); 4 el servidor no arranca, una sesió
 - qué quedó sin datos y por qué;
 - **las pruebas del proyecto:** la orden exacta (con la copia donde corren y el entorno limpio), cuántas son, cuánto
   tardan, si admiten xdist y cuántas fallan ya en la copia limpia;
+- **la compilación del CSS o el JS,** si la hay: la orden, el Node que usa, si quedó instalada, cómo se compila en una
+  copia y si compilar la copia limpia da lo mismo que lo que hay en el repositorio;
 - **fallos del propio proyecto encontrados** (no se arreglan; son hallazgos útiles): bases sin `lang`, llamadas al
   arrancar, lo que escribe en su árbol, 500 del sondeo, ficheros que faltan;
 - puertos, contenedores y ficheros de base usados;
@@ -305,6 +320,7 @@ Proyecto: <ruta> · Carpeta de trabajo: <ruta> · Adaptador: <ruta> · Tiempo: <
 Pantallas: <N> en rutas.json, <N> comprobadas (200, sin redirigir, networkidle); excluidas <N> por motivo
 Sesiones: <modos, sufijos y prefijos>
 Pruebas del proyecto: <orden exacta> · <N> pruebas · <min> · xdist <sí/no> · fallan ya <N>
+Compilación del CSS: <no hay | orden · instalada sí/no · reproduce el compilado del repositorio sí/no>
 Sin datos: <qué y por qué>
 Secretos publicados en el repositorio: <ficheros, sin leerlos> (si los hay, arriba del todo)
 Fallos del proyecto: <lista>

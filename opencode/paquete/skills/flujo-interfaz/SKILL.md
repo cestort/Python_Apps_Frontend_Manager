@@ -3,7 +3,7 @@ name: flujo-interfaz
 description: Guion del ORQUESTADOR (la sesión principal, no un agente) para llevar un proceso de interfaz con los agentes preparador, revisor-ux, corrector-ux, estilista y verificador. Dice en qué orden lanzarlos, qué encargo darle a cada uno, cómo repartir puertos y carpetas, qué pasar de uno a otro, cuándo parar a preguntar a la persona y cómo entregar el informe final. Úsala cuando pidan «el proceso completo de interfaz» sobre un proyecto, o una parte (solo revisar y verificar, aplicar o catalogar un estilo y verificarlo, preparar un proyecto), o probar los propios agentes sobre un proyecto nuevo.
 ---
 
-> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../claude/skills/flujo-interfaz`. No la edites a mano:
+> **Versión para OpenCode**, generada por `portar_opencode.py` desde `../../skills/flujo-interfaz`. No la edites a mano:
 > cambia el origen y vuelve a generar.
 > - Rutas: `herramientas/…`, `referencias/…`, `plantilla_adaptador/…` son relativas a la carpeta de esta skill
 >   (la herramienta `skill` te da su «Base directory»). Las de otras skills están en `la carpeta padre de esta skill/<skill>/…`.
@@ -23,6 +23,11 @@ No hagas tú el trabajo de los agentes. Tu trabajo:
 - vigilar los recursos (puertos, servidores, carpetas);
 - **no dar por bueno nada sin el verificador**;
 - juntar el informe final.
+
+**Idioma.** Todo lo que lee la persona va en su idioma: las preguntas, el informe final y también los avisos cortos
+entre herramientas («lanzo el verificador», «espero al revisor»). Los nombres de ficheros, órdenes y herramientas no
+se traducen. Pide a cada agente que escriba su informe en ese idioma. En la prueba de fuego, en una sesión en
+español, el orquestador soltó un aviso en inglés.
 
 ## En OpenCode: lanzar, esperar, encadenar y retomar
 
@@ -151,6 +156,7 @@ Cada encargo lleva siempre:
 - **Python** de las herramientas, con `PYTHONIOENCODING=utf-8`;
 - **prohibiciones:** no tocar el proyecto, no tocar nada que ya funcione en la máquina, nada a servicios externos,
   sin commit ni push, dejar parado lo que arranque;
+- **el idioma** del informe: el de la persona;
 - **qué devolver,** y que **escriba su informe completo en `<resultados>/informe.md`** además de devolverlo. En la
   segunda prueba, un verificador trabajó sin el texto del informe porque solo estaba en la respuesta del agente;
 - **para el corrector:** los hallazgos elegidos se escriben en `<resultados>/correccion/encargo.md`, con el texto

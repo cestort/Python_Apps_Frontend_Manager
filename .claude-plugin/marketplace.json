@@ -1,0 +1,20 @@
+{
+  "name": "python-apps-frontend-manager",
+  "owner": {
+    "name": "cestort",
+    "url": "https://github.com/cestort"
+  },
+  "metadata": {
+    "description": "Interface agents for Django and Flask apps: preparer, UX reviewer, UX fixer, stylist and verifier."
+  },
+  "plugins": [
+    {
+      "name": "frontend-manager",
+      "source": "./",
+      "description": "AI agents that review UX, fix and restyle Django/Flask apps, with an independent verifier that re-measures every claim.",
+      "version": "0.2.0",
+      "category": "development",
+      "tags": ["django", "flask", "ux", "accessibility", "playwright"]
+    }
+  ]
+}

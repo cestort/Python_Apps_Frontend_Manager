@@ -1,0 +1,390 @@
+/* =====================================================================================================================
+   Estilo «grafito»: implementación de referencia (catálogo de la skill estilista). Ficha: ficha.md.
+
+   Monocromo sin acento: superficies perla que flotan con sombras largas y suaves sobre un fondo gris azulado en
+   degradado, y superficies de grafito casi negro. El énfasis se hace por INVERSIÓN: la pieza destacada invierte
+   claro y oscuro respecto a sus vecinas. Botones en píldora, radios grandes, títulos grotescos muy pesados y
+   apretados, cejas en mayúsculas espaciadas. El color solo cuando significa (peligro, aviso, correcto, información).
+
+   Uso directo: clase .gr en <html> (o en el contenedor de la aplicación) y las clases .gr-* en las piezas.
+   - Tema: sigue al sistema; data-tema="claro" u "oscuro" en el mismo elemento lo fija.
+   - Inversión: .gr-invertida en una superficie le da el esquema contrario al de la página (y a todo lo de dentro:
+     tinta, botones, campos, avisos). .gr-barra es siempre grafito.
+   Mecánica: los colores de superficie y tinta van en light-dark(); una variable sin registrar se resuelve donde se
+   usa, así que basta cambiar color-scheme en la superficie invertida para que todo lo de dentro se invierta. Por
+   eso cada superficie vuelve a declarar `color` (la propiedad color sí se hereda ya resuelta).
+   Para adoptarlo: sobrescribe solo el bloque «paleta» (o mapea la del proyecto a esas variables).
+   ===================================================================================================================== */
+
+.gr {
+  color-scheme: light dark;
+
+  /* ---- paleta: lo único que hay que sobrescribir al adoptarlo ---- */
+  --gr-tinta: light-dark(#121317, #f2f2f6);                 /* texto principal; relleno del botón principal */
+  --gr-suave: light-dark(#575963, #a8a9b2);                 /* texto secundario, cejas, etiquetas */
+  --gr-pagina-1: light-dark(#f3f3fb, #131417);              /* fondo de página, arriba */
+  --gr-pagina-2: light-dark(#dfe1ec, #08090b);              /* fondo de página, abajo */
+  --gr-superficie-1: light-dark(#fbfbfe, #2b2d34);          /* tarjeta, arriba del degradado */
+  --gr-superficie-2: light-dark(#f0f0f8, #1a1b20);          /* tarjeta, abajo del degradado */
+  --gr-campo-fondo: light-dark(#ffffff, #121317);
+  /* color con significado: apagado, distinguible, cada uno con su palabra o su icono */
+  --gr-peligro: light-dark(#a3323a, #f28c90);
+  --gr-aviso: light-dark(#7d5409, #deb56a);
+  --gr-ok: light-dark(#2b6843, #86c99e);
+  --gr-info: light-dark(#32507f, #a6c3ee);
+  --gr-letra: "Inter", "Inter Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  /* ---- derivados: no hace falta tocarlos ---- */
+  --gr-filete: color-mix(in srgb, var(--gr-tinta) 10%, transparent);          /* separadores de tabla y tarjeta */
+  --gr-filete-fuerte: color-mix(in srgb, var(--gr-suave) 55%, transparent);   /* la línea larga de la cabecera */
+  --gr-velo: color-mix(in srgb, var(--gr-tinta) 5%, transparent);             /* fila encima */
+  --gr-velo-fuerte: color-mix(in srgb, var(--gr-tinta) 9%, transparent);      /* botón tenue, fila elegida */
+  --gr-canto: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .07));     /* brillo del canto superior */
+  --gr-perfil: light-dark(rgb(18 19 23 / .06), rgb(255 255 255 / .06));       /* contorno de 1 px de las superficies */
+  --gr-campo-borde: color-mix(in srgb, var(--gr-suave) 82%, var(--gr-superficie-1));
+  --gr-contorno: color-mix(in srgb, var(--gr-tinta) 70%, transparent);        /* borde del botón de contorno */
+  --gr-foco: var(--gr-tinta);
+
+  /* ---- sombra: depende de la PÁGINA, no de la superficie (por eso no va en light-dark: ver el tema oscuro) ---- */
+  --gr-sombra-rgb: 24 26 44;
+  --gr-sombra-k: 1;
+  --gr-sombra:
+    0 1px 2px rgb(var(--gr-sombra-rgb) / calc(.05 * var(--gr-sombra-k))),
+    0 12px 24px -10px rgb(var(--gr-sombra-rgb) / calc(.12 * var(--gr-sombra-k))),
+    0 34px 64px -24px rgb(var(--gr-sombra-rgb) / calc(.22 * var(--gr-sombra-k)));
+  --gr-sombra-alta:
+    0 2px 4px rgb(var(--gr-sombra-rgb) / calc(.06 * var(--gr-sombra-k))),
+    0 18px 32px -12px rgb(var(--gr-sombra-rgb) / calc(.18 * var(--gr-sombra-k))),
+    0 48px 80px -28px rgb(var(--gr-sombra-rgb) / calc(.30 * var(--gr-sombra-k)));
+  --gr-sombra-corta: 0 1px 2px rgb(var(--gr-sombra-rgb) / calc(.10 * var(--gr-sombra-k)));
+
+  /* ---- ondas del fondo (decorativas) ---- */
+  --gr-onda-luz: light-dark(#ffffff, #3b3e47);
+  --gr-onda-medio: light-dark(#d3d6e3, #1c1e24);
+  --gr-onda-sombra: light-dark(#a9adbf, #050607);
+
+  /* ---- geometría ---- */
+  --gr-radio-tarjeta: 24px;
+  --gr-radio-barra: 22px;
+  --gr-radio-aviso: 18px;
+  --gr-radio-campo: 14px;
+  --gr-radio-pildora: 999px;
+
+  /* ---- letra: tamaños propios en px (O27: el rem es del documento que lo adopta) ---- */
+  --gr-t-ceja: 11.5px;
+  --gr-t-chico: 13px;
+  --gr-t-base: 15px;
+  --gr-t-entradilla: 18px;
+  --gr-t-h2: 19px;
+  --gr-t-cifra: 40px;
+  --gr-t-titulo: clamp(34px, 4.6vw, 58px);
+  --gr-apretado: -0.035em;
+
+  /* ---- movimiento ---- */
+  --gr-curva: cubic-bezier(.2, .8, .2, 1);
+  --gr-dur: 160ms;
+
+  color: var(--gr-tinta);
+  font-family: var(--gr-letra);
+  font-size: var(--gr-t-base);
+  line-height: 1.5;
+  background: linear-gradient(180deg, var(--gr-pagina-1) 0%, var(--gr-pagina-2) 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: color-mix(in srgb, var(--gr-suave) 55%, transparent) transparent;
+}
+
+/* ---- tema fijado y sombra del tema oscuro ---- */
+.gr[data-tema="claro"] { color-scheme: light; }
+.gr[data-tema="oscuro"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  .gr:not([data-tema="claro"]) { --gr-sombra-rgb: 0 0 0; --gr-sombra-k: 2.6; }
+}
+.gr[data-tema="oscuro"] { --gr-sombra-rgb: 0 0 0; --gr-sombra-k: 2.6; }
+
+/* ---- inversión: esquema contrario al de la página ---- */
+.gr .gr-invertida, .gr .gr-barra { color-scheme: dark; }
+:where(.gr) .gr-invertida { color: var(--gr-tinta); }   /* color se hereda ya resuelto: se vuelve a pedir dentro */
+.gr .gr-invertida .gr-invertida, .gr .gr-barra .gr-invertida { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  .gr:not([data-tema="claro"]) .gr-invertida { color-scheme: light; }
+  .gr:not([data-tema="claro"]) .gr-invertida .gr-invertida { color-scheme: dark; }
+}
+.gr[data-tema="oscuro"] .gr-invertida { color-scheme: light; }
+.gr[data-tema="oscuro"] .gr-invertida .gr-invertida { color-scheme: dark; }
+
+/* ---- piezas del navegador (O17) ---- */
+.gr ::selection { background: color-mix(in srgb, var(--gr-tinta) 18%, transparent); color: var(--gr-tinta); }
+.gr :focus-visible { outline: 2px solid var(--gr-foco); outline-offset: 3px; }
+.gr :focus:not(:focus-visible) { outline: none; }
+:where(.gr) a { color: inherit; text-decoration-color: var(--gr-filete-fuerte); text-underline-offset: 3px; }
+:where(.gr) a:hover { text-decoration-color: currentColor; }
+
+/* =====================================================================================================================
+   MATERIAL: una receta para todas las superficies (O1). Cada pieza solo cambia radio, relleno o sombra.
+   ===================================================================================================================== */
+.gr-tarjeta, .gr-barra {
+  color: var(--gr-tinta);
+  background: linear-gradient(180deg, var(--gr-superficie-1), var(--gr-superficie-2));
+  border-radius: var(--gr-radio-tarjeta);
+  box-shadow: inset 0 1px 0 var(--gr-canto), 0 0 0 1px var(--gr-perfil), var(--gr-sombra);
+}
+.gr-tarjeta { padding: 24px; min-width: 0; }
+.gr-tarjeta--enlace { transition: transform var(--gr-dur) var(--gr-curva), box-shadow var(--gr-dur) var(--gr-curva); }
+.gr-tarjeta--enlace:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--gr-canto), 0 0 0 1px var(--gr-perfil), var(--gr-sombra-alta); }
+
+/* ---- textos de superficie ---- */
+.gr-ceja {
+  margin: 0;
+  font-size: var(--gr-t-ceja);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gr-suave);
+}
+.gr-titulo {
+  margin: 10px 0 0;   /* con interlineado 1,02, la caja del texto sobresale ~9 px: sin este margen tapa la ceja */
+  font-size: var(--gr-t-titulo);
+  font-weight: 800;
+  letter-spacing: var(--gr-apretado);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.gr-entradilla { margin: 12px 0 0; font-size: var(--gr-t-entradilla); line-height: 1.4; color: var(--gr-suave); max-width: 56ch; }
+.gr-h2 { margin: 0; font-size: var(--gr-t-h2); font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.gr-suave { color: var(--gr-suave); }
+.gr-cifra {
+  display: block;
+  font-size: var(--gr-t-cifra);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.gr-cifra small { font-size: var(--gr-t-base); font-weight: 500; letter-spacing: 0; color: var(--gr-suave); margin-left: 4px; }
+
+/* ---- cabecera de pantalla: rótulo, filete largo y contador «03 / 12» ---- */
+.gr-cabecera__fila { display: flex; align-items: center; gap: 20px; font-size: var(--gr-t-chico); font-weight: 600; }
+.gr-cabecera__linea { flex: 1; height: 1px; background: var(--gr-filete-fuerte); min-width: 24px; }
+.gr-contador { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* =====================================================================================================================
+   BARRA de navegación: siempre grafito, radio grande, flotante y pegajosa.
+   ===================================================================================================================== */
+.gr-barra {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 10px 10px 20px;
+  border-radius: var(--gr-radio-barra);
+  box-shadow: inset 0 1px 0 var(--gr-canto), 0 0 0 1px var(--gr-perfil), var(--gr-sombra-alta);
+}
+.gr-marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; }
+.gr-marca svg { width: 22px; height: 22px; }
+.gr-nav { display: flex; gap: 4px; margin: 0 auto; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.gr-nav a {
+  position: relative;
+  display: block;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gr-suave);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--gr-radio-pildora);
+  transition: color var(--gr-dur) var(--gr-curva), background-color var(--gr-dur) var(--gr-curva);
+}
+.gr-nav a:hover { color: var(--gr-tinta); background: var(--gr-velo); }
+.gr-nav a[aria-current="page"] { color: var(--gr-tinta); font-weight: 600; }
+.gr-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.gr-barra__acciones { display: flex; align-items: center; gap: 8px; flex: none; }
+
+/* =====================================================================================================================
+   BOTONES: píldora. Principal = relleno de tinta (negro sobre claro, blanco sobre grafito); contorno; tenue; peligro.
+   ===================================================================================================================== */
+.gr-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--gr-superficie-1);
+  background: var(--gr-tinta);
+  border: 1.5px solid transparent;
+  border-radius: var(--gr-radio-pildora);
+  box-shadow: var(--gr-sombra-corta);
+  transition: background-color var(--gr-dur) var(--gr-curva), color var(--gr-dur) var(--gr-curva),
+              border-color var(--gr-dur) var(--gr-curva), transform var(--gr-dur) var(--gr-curva);
+}
+.gr-boton svg { width: 16px; height: 16px; flex: none; }
+.gr-boton:hover { background: color-mix(in srgb, var(--gr-tinta) 82%, var(--gr-superficie-1)); }
+.gr-boton:active { transform: scale(.98); }
+.gr-boton--contorno { color: var(--gr-tinta); background: transparent; border-color: var(--gr-contorno); box-shadow: none; }
+.gr-boton--contorno:hover { background: var(--gr-velo); border-color: var(--gr-tinta); }
+.gr-boton--tenue { color: var(--gr-tinta); background: var(--gr-velo-fuerte); box-shadow: none; }
+.gr-boton--tenue:hover { background: color-mix(in srgb, var(--gr-tinta) 14%, transparent); }
+.gr-boton--peligro { color: var(--gr-peligro); background: transparent; border-color: color-mix(in srgb, var(--gr-peligro) 70%, transparent); box-shadow: none; }
+.gr-boton--peligro:hover { background: color-mix(in srgb, var(--gr-peligro) 9%, transparent); border-color: var(--gr-peligro); }
+.gr-boton--icono { width: 40px; padding: 0; }
+.gr-boton--chico { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.gr-boton:disabled, .gr-boton[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: var(--gr-suave);
+  background: var(--gr-velo);
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+/* =====================================================================================================================
+   TABLA
+   ===================================================================================================================== */
+.gr-tabla-marco { overflow-x: auto; margin: 0 -8px; padding: 0 8px; }
+.gr-tabla { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.gr-tabla th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: var(--gr-t-ceja);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gr-suave);
+  border-bottom: 1px solid var(--gr-filete-fuerte);
+  white-space: nowrap;
+}
+.gr-tabla td { padding: 12px; border-bottom: 1px solid var(--gr-filete); vertical-align: middle; }
+.gr-tabla tbody tr { transition: background-color var(--gr-dur) var(--gr-curva); }
+.gr-tabla tbody tr:hover { background: var(--gr-velo); }
+.gr-tabla tbody tr.gr-fila--elegida { background: var(--gr-velo-fuerte); }
+.gr-tabla tbody tr:last-child td { border-bottom: 0; }
+.gr-tabla .gr-num { text-align: right; white-space: nowrap; }
+.gr-tabla td:first-child, .gr-tabla th:first-child { border-radius: 12px 0 0 12px; }
+.gr-tabla td:last-child, .gr-tabla th:last-child { border-radius: 0 12px 12px 0; }
+
+/* ---- paginación: puntos en píldora y contador ---- */
+.gr-paginacion { display: flex; align-items: center; gap: 12px; }
+.gr-puntos { display: flex; align-items: center; gap: 6px; }
+.gr-puntos span { width: 7px; height: 7px; border-radius: var(--gr-radio-pildora); background: color-mix(in srgb, var(--gr-suave) 45%, transparent); }
+.gr-puntos span[aria-current] { width: 22px; background: var(--gr-tinta); }
+
+/* =====================================================================================================================
+   SELLOS (estado en tabla): punto + palabra, nunca solo color
+   ===================================================================================================================== */
+.gr-sello {
+  --gr-c: var(--gr-suave);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px 3px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--gr-c);
+  background: color-mix(in srgb, var(--gr-c) 11%, transparent);
+  border-radius: var(--gr-radio-pildora);
+}
+.gr-sello::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.gr-sello--ok { --gr-c: var(--gr-ok); }
+.gr-sello--aviso { --gr-c: var(--gr-aviso); }
+.gr-sello--peligro { --gr-c: var(--gr-peligro); }
+.gr-sello--info { --gr-c: var(--gr-info); }
+
+/* =====================================================================================================================
+   AVISOS: la misma superficie, con un velo del color, filete de 1 px del color e icono. Sin borde lateral (O12).
+   ===================================================================================================================== */
+.gr-aviso {
+  --gr-c: var(--gr-info);
+  color: var(--gr-tinta);
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 4px 12px;
+  padding: 14px 18px;
+  border-radius: var(--gr-radio-aviso);
+  background:
+    linear-gradient(color-mix(in srgb, var(--gr-c) 9%, transparent), color-mix(in srgb, var(--gr-c) 9%, transparent)),
+    linear-gradient(180deg, var(--gr-superficie-1), var(--gr-superficie-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gr-c) 32%, transparent), var(--gr-sombra-corta);
+}
+.gr-aviso svg { width: 20px; height: 20px; color: var(--gr-c); margin-top: 1px; }
+.gr-aviso__titulo { margin: 0; font-weight: 700; color: var(--gr-c); }
+.gr-aviso__texto { grid-column: 2; margin: 0; font-size: 14px; }
+.gr-aviso--ok { --gr-c: var(--gr-ok); }
+.gr-aviso--aviso { --gr-c: var(--gr-aviso); }
+.gr-aviso--peligro { --gr-c: var(--gr-peligro); }
+.gr-aviso--info { --gr-c: var(--gr-info); }
+
+/* =====================================================================================================================
+   FORMULARIO
+   ===================================================================================================================== */
+.gr-grupo { display: grid; gap: 6px; }
+.gr-etiqueta { font-size: var(--gr-t-chico); font-weight: 600; }
+.gr-ayuda { margin: 0; font-size: var(--gr-t-chico); color: var(--gr-suave); }
+.gr-campo {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: var(--gr-t-base);
+  color: var(--gr-tinta);
+  background: var(--gr-campo-fondo);
+  border: 1px solid var(--gr-campo-borde);
+  border-radius: var(--gr-radio-campo);
+  box-shadow: inset 0 1px 2px rgb(var(--gr-sombra-rgb) / calc(.05 * var(--gr-sombra-k)));
+  transition: border-color var(--gr-dur) var(--gr-curva), box-shadow var(--gr-dur) var(--gr-curva);
+}
+.gr-campo::placeholder { color: var(--gr-suave); opacity: 1; }
+.gr-campo:hover { border-color: var(--gr-tinta); }
+.gr-campo:focus-visible { outline: 2px solid var(--gr-foco); outline-offset: 2px; border-color: var(--gr-tinta); }
+.gr-campo[aria-invalid="true"] { border-color: var(--gr-peligro); box-shadow: 0 0 0 1px var(--gr-peligro); }
+.gr-campo:disabled { cursor: not-allowed; color: var(--gr-suave); background: var(--gr-velo); }
+.gr-error { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--gr-t-chico); font-weight: 600; color: var(--gr-peligro); }
+.gr-error svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.gr-casilla { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.gr-casilla input { width: 18px; height: 18px; margin: 0; accent-color: var(--gr-tinta); }
+
+/* =====================================================================================================================
+   FONDO: ondas satinadas (SVG decorativo, aria-hidden). Prescindible en pantallas densas.
+   ===================================================================================================================== */
+.gr-ondas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(1100px, 78vw);
+  height: 720px;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 100%), linear-gradient(to top, transparent 0%, #000 30%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 45%, transparent 100%), linear-gradient(to top, transparent 0%, #000 30%);
+  mask-composite: intersect;
+}
+.gr-ondas .gr-onda-luz { stop-color: var(--gr-onda-luz); }
+.gr-ondas .gr-onda-medio { stop-color: var(--gr-onda-medio); }
+.gr-ondas .gr-onda-sombra { stop-color: var(--gr-onda-sombra); }
+.gr-ondas .gr-onda-brillo { stroke: var(--gr-onda-luz); }
+
+/* =====================================================================================================================
+   MOVIMIENTO REDUCIDO
+   ===================================================================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .gr, .gr * { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .gr-tarjeta--enlace:hover, .gr-boton:active { transform: none; }
+}

@@ -69,6 +69,11 @@ def reglas_texto(raiz_skills):
     destino_skill = (raiz + "/\\1/") if raiz else "../\\1/"
     nombres = "|".join(re.escape(s) for s in SKILLS)
     r = [
+        # El plugin de Claude Code no existe en OpenCode: fuera sus notas de nombres
+        ("plugin-nombre", r" \(`frontend-manager:[\w-]+` si (?:te instalaron como plugin|vienen de un plugin)\)", "",
+         "nota del nombre con prefijo de plugin → fuera"),
+        ("plugin-parrafo", r"(?s)\n\*\*Nombres\.\*\* Si los agentes se instalaron como plugin.*?usa solo una de las dos en todo el proceso\.\n",
+         "", "párrafo «Nombres» del plugin → fuera"),
         # Rutas fijas de Claude Code
         ("ruta-claude-skills", r"(?:~|\$HOME|%USERPROFILE%|C:[/\\]Users[/\\][^/\\\s`]+)[/\\]\.claude[/\\]skills[/\\]([\w.-]+)[/\\]",
          destino_skill, "~/.claude/skills/<x>/ → carpeta de la skill en OpenCode"),
@@ -226,7 +231,7 @@ def leer_parche(f):
 def aplicar_parche(texto, bloques, resultado):
     for b in bloques:
         op, ancla, cuerpo = b["op"], b["ancla"], b["texto"]
-        if op in ("antes-de-titulo", "final-de-seccion"):
+        if op in ("antes-de-titulo", "final-de-seccion", "quitar-seccion"):
             lineas = texto.split("\n")
             pos = [i for i, l in enumerate(lineas) if l.rstrip() == ancla]
         else:
@@ -244,6 +249,15 @@ def aplicar_parche(texto, bloques, resultado):
                         if re.match(r"^#{1,%d} " % nivel, lineas[i])), len(lineas))
             lineas.insert(fin, cuerpo.rstrip("\n") + "\n")
             texto = "\n".join(lineas)
+        elif op == "quitar-seccion":
+            # quita la sección entera (su título y todo hasta el siguiente título del mismo nivel o superior)
+            # y pone en su sitio el cuerpo del bloque, si lo trae
+            nivel = len(ancla) - len(ancla.lstrip("#"))
+            fin = next((i for i in range(pos[0] + 1, len(lineas))
+                        if re.match(r"^#{1,%d} " % nivel, lineas[i])), len(lineas))
+            nuevo = [cuerpo.rstrip("\n"), ""] if cuerpo.strip() else []
+            lineas[pos[0]:fin] = nuevo
+            texto = "\n".join(lineas).rstrip("\n") + "\n"
         elif op == "sustituir":
             texto = texto.replace(ancla, cuerpo.rstrip("\n"), 1)
         elif op == "tras-texto":
@@ -391,8 +405,11 @@ def main():
     a = ap.parse_args()
     origen, destino = a.origen.resolve(), a.destino.resolve()
     raiz = a.raiz_skills.replace("\\", "/") if a.raiz_skills else None
-    if destino == origen or origen in destino.parents:
-        sys.exit("El destino no puede estar dentro del origen.")
+    # El origen puede ser la raíz del repositorio (agents/ y skills/ del plugin) y el destino estar dentro de ella,
+    # pero nunca encima de lo que se lee.
+    leido = [origen / "agents", origen / "skills"]
+    if destino == origen or any(destino == l or l in destino.parents or destino in l.parents for l in leido):
+        sys.exit("El destino no puede ser el origen ni estar dentro de sus agents/ o skills/.")
     for sub in ("agents", "skills"):
         if (destino / sub).exists():
             shutil.rmtree(destino / sub)                     # solo lo que genera este programa

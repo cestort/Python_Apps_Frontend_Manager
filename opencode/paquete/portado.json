@@ -1,9 +1,9 @@
 {
- "fecha": "2026-11-30T20:30:39",
- "origen": "../../claude",
+ "fecha": "2026-12-02T04:47:51",
+ "origen": "../..",
  "destino": "opencode/paquete",
  "raiz_skills": null,
- "huella_origen": "d62fb955df1f",
+ "huella_origen": "c9f4ce03a860",
  "agentes": {
   "preparador": {
    "tools_claude": [
@@ -548,7 +548,7 @@
    "transformados": 2
   },
   "estilista": {
-   "ficheros": 32,
+   "ficheros": 38,
    "transformados": 3
   },
   "verificador": {
@@ -581,10 +581,24 @@
     "op": "tras-texto",
     "ancla": "- **Python:** si lanzas las herramientas con `python -I`, se ignora `PYTHONIOENC",
     "aplicado": true
+   },
+   {
+    "op": "quitar-seccion",
+    "ancla": "## 8. Sin persona delante (modo desatendido)",
+    "aplicado": true
    }
   ]
  },
  "reglas": {
+  "plugin-nombre": {
+   "agents/preparador.md": 1,
+   "agents/revisor-ux.md": 1,
+   "agents/corrector-ux.md": 1,
+   "agents/estilista.md": 1,
+   "agents/verificador.md": 1,
+   "skills/revisor-ux/SKILL.md": 1,
+   "skills/estilista/SKILL.md": 1
+  },
   "herramienta-nombrada": {
    "agents/revisor-ux.md": 1
   },
@@ -593,14 +607,15 @@
    "skills/revisor-ux/LEEME.md": 1,
    "skills/corrector-ux/LEEME.md": 1,
    "skills/estilista/LEEME.md": 1,
-   "skills/verificador/LEEME.md": 1
+   "skills/verificador/LEEME.md": 1,
+   "skills/flujo-interfaz/SKILL.md": 1
   },
   "ruta-skill-hermana": {
-   "skills/preparador/SKILL.md": 3,
+   "skills/preparador/SKILL.md": 4,
    "skills/revisor-ux/SKILL.md": 1,
-   "skills/corrector-ux/SKILL.md": 19,
+   "skills/corrector-ux/SKILL.md": 20,
    "skills/estilista/SKILL.md": 8,
-   "skills/verificador/SKILL.md": 9,
+   "skills/verificador/SKILL.md": 10,
    "skills/flujo-interfaz/SKILL.md": 2
   },
   "carpeta-claude-proyecto-2": {
@@ -617,12 +632,15 @@
   },
   "pedir-a-claude": {
    "skills/estilista/LEEME.md": 1
+  },
+  "plugin-parrafo": {
+   "skills/flujo-interfaz/SKILL.md": 1
   }
  },
  "sin_traducir": [
   {
    "fichero": "skills/preparador/SKILL.md",
-   "linea": 92,
+   "linea": 95,
    "tipo": "segundo plano (revisar a mano si habla de lanzar agentes)",
    "texto": "pruebas sin ensuciarlo y cuenta cuántas hay. Después, en segundo plano mientras sigues (paso 6):"
   }
@@ -631,15 +649,21 @@
  "resueltos_por_parche": [
   {
    "fichero": "skills/flujo-interfaz/SKILL.md",
-   "linea": 60,
+   "linea": 65,
    "tipo": "segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche",
    "texto": "Lanza en segundo plano y no dupliques el trabajo de un agente mientras corre."
   },
   {
    "fichero": "skills/flujo-interfaz/SKILL.md",
-   "linea": 106,
+   "linea": 111,
    "tipo": "segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche",
    "texto": "Cuando un agente avisa de que terminó con trabajo en segundo plano, comprueba los puertos: nada debe quedar"
+  },
+  {
+   "fichero": "skills/flujo-interfaz/SKILL.md",
+   "linea": 270,
+   "tipo": "segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche",
+   "texto": "- **Las tareas en segundo plano necesitan permiso para durar.** En modo `-p`, OpenCode para las tareas en segundo"
   }
  ]
 }
