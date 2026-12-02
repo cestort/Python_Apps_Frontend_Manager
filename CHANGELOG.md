@@ -1,5 +1,23 @@
 # Changelog · Cambios
 
+## 0.2.1 · 2026-12-02
+
+**English**
+
+- **Start-up questions.** The orchestrator (`flujo-interfaz`) now always asks before launching anything, even when
+  asked for "the full process": which services (review UX, fix what the review finds, apply a visual style, document
+  the current style), whether the data is real, and, if a style was chosen, which one, offering every style in the
+  stylist's catalogue with its sample, plus the project's own style or a new one. Found in a first run from a fresh
+  session: it went ahead without offering the style.
+
+**Español**
+
+- **Preguntas de arranque.** El orquestador (`flujo-interfaz`) pregunta siempre antes de lanzar nada, aunque se pida
+  «el proceso completo»: qué servicios (revisar la experiencia de uso, arreglar lo que salga, aplicar un estilo
+  visual, documentar el estilo que hay), si los datos son reales y, si se eligió estilo, cuál, ofreciendo cada estilo
+  del catálogo de la estilista con su muestra, más el propio del proyecto u otro nuevo. Salió en una primera pasada
+  desde una sesión nueva: arrancaba sin ofrecer el estilo.
+
 ## 0.2.0 · 2026-12-02
 
 **English**

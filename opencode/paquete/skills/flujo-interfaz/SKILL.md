@@ -56,12 +56,41 @@ Esta variante es para OpenCode (V2). Lo que cambia respecto a Claude Code está 
 
 ## 0. El encargo
 
-Antes de lanzar nada, ten claro:
+### Las preguntas de arranque
+
+**Antes de lanzar nada, pregunta siempre**, aunque el encargo diga «el proceso completo» o «todo»: la persona
+tiene que elegir los servicios y, si quiere estilo, cuál. Usa la herramienta de preguntas con opciones para pulsar si
+tu sesión la tiene; si no, pregunta en el chat con las opciones numeradas.
+
+**Primera tanda, una sola vez:**
+
+1. **Qué servicios** (varias a la vez):
+   - **Revisar la experiencia de uso:** revisor-ux y verificador; sale un informe de hallazgos con prueba.
+   - **Arreglar lo que salga de la revisión:** corrector-ux y verificador. Necesita la revisión; qué hallazgos se
+     arreglan se elige después, con el informe verificado delante.
+   - **Aplicar un estilo visual:** estilista y verificador, con capturas del antes y el después.
+   - **Documentar el estilo que ya tiene:** la estilista extrae su ficha, sin cambiar nada.
+2. **Datos:** si son reales o confidenciales (decide si hacen falta datos inventados o un arnés).
+3. **Lo que no se deduzca del proyecto:** la rama, si no es la actual, y la carpeta de trabajo (propón
+   `<escritorio>/<proyecto>_interfaz/`).
+
+**Si eligió estilo, enseguida y antes del paso 1, cuál.** Lee `estilos/catalogo.md` de la skill estilista y ofrece
+cada estilo del catálogo como una opción, con su descripción de una línea y la ruta de su `muestra.html` para verlo en
+el navegador (o sus capturas `muestra_claro.png` y `muestra_oscuro.png`). Añade como opciones:
+- **el estilo propio del proyecto,** para extenderlo o unificarlo sin cambiarlo;
+- **otro que describa la persona,** para catalogarlo antes de aplicarlo.
+
+No elijas el estilo por la persona ni lo dejes para más tarde: la estilista arranca en paralelo con la revisión y
+necesita la ficha.
+
+Con las respuestas, di en un mensaje qué pasos vas a lanzar (apartado 1) y empieza.
+
+### Lo que tienes que tener claro
 
 | Qué | Si no está claro |
 |---|---|
 | El proyecto (ruta o repositorio) y la rama | Pregunta |
-| Qué se quiere: revisar, aplicar un estilo (¿cuál?), documentar el que hay, catalogar, o probar los agentes | Pregunta |
+| Los servicios y, si hay estilo, cuál | Pregunta siempre (arriba) |
 | Si los datos son reales o confidenciales y si el modelo es un servicio externo | Pregunta siempre: decide si hacen falta datos de prueba o un arnés |
 | Si algo se guarda en el proyecto al final | Por defecto, **nada**: todo en una copia |
 | La carpeta de trabajo, fuera del proyecto | Propón `<escritorio>/<proyecto>_interfaz/` |
@@ -256,9 +285,9 @@ No le des tu conclusión.
 ## 5. Las decisiones de la persona
 
 Para y pregunta, con lo necesario para decidir y en una sola tanda:
-1. **Datos reales o confidenciales:** antes del paso 1.
-2. **Qué trabajo de estilo:** antes del paso 4, si no estaba en el encargo. Si pide «un estilo» sin más, enséñale el
-   catálogo de la estilista.
+1. **Servicios, datos y estilo:** antes del paso 1, con las preguntas de arranque (apartado 0).
+2. **Si cambia el trabajo de estilo a mitad:** si la persona pide otro estilo o lo quita, vuelve a enseñarle el
+   catálogo y relanza solo la estilista y su verificación.
 2b. **Si el estilo choca con el sistema de diseño del proyecto:** cuando la estilista para con la tabla de
    `diseno.py`. Las salidas posibles son tres:
    - enmendar el documento de diseño en el mismo cambio;

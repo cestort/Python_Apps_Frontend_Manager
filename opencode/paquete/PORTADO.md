@@ -1,6 +1,6 @@
-# Portado a OpenCode — 2026-12-02T04:47:51
+# Portado a OpenCode — 2026-12-02T12:28:05
 
-- Origen: `../..` (huella c9f4ce03a860)
+- Origen: `../..` (huella 5a32d8887c68)
 - Destino: `opencode/paquete`
 - Raíz de skills en OpenCode: `(relativa: ../<skill>/)`
 
@@ -49,9 +49,9 @@
 
 ## Resueltos por el parche (3)
 
-- skills/flujo-interfaz/SKILL.md:65 (segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche): Lanza en segundo plano y no dupliques el trabajo de un agente mientras corre.
-- skills/flujo-interfaz/SKILL.md:111 (segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche): Cuando un agente avisa de que terminó con trabajo en segundo plano, comprueba los puertos: nada debe quedar
-- skills/flujo-interfaz/SKILL.md:270 (segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche): - **Las tareas en segundo plano necesitan permiso para durar.** En modo `-p`, OpenCode para las tareas en segundo
+- skills/flujo-interfaz/SKILL.md:94 (segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche): Lanza en segundo plano y no dupliques el trabajo de un agente mientras corre.
+- skills/flujo-interfaz/SKILL.md:140 (segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche): Cuando un agente avisa de que terminó con trabajo en segundo plano, comprueba los puertos: nada debe quedar
+- skills/flujo-interfaz/SKILL.md:299 (segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche): - **Las tareas en segundo plano necesitan permiso para durar.** En modo `-p`, OpenCode para las tareas en segundo
 
 ## Lo que no se traduce por diseño
 

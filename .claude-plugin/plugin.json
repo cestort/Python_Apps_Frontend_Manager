@@ -1,6 +1,6 @@
 {
   "name": "frontend-manager",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "AI agents that review UX, fix and restyle Django/Flask apps, with an independent verifier that re-measures every claim. / Agentes que revisan la UX, corrigen y dan estilo a apps Django/Flask, con un verificador que vuelve a medir cada cifra.",
   "author": {
     "name": "cestort",

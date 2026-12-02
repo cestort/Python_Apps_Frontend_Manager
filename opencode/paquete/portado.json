@@ -1,9 +1,9 @@
 {
- "fecha": "2026-12-02T04:47:51",
+ "fecha": "2026-12-02T12:28:05",
  "origen": "../..",
  "destino": "opencode/paquete",
  "raiz_skills": null,
- "huella_origen": "c9f4ce03a860",
+ "huella_origen": "5a32d8887c68",
  "agentes": {
   "preparador": {
    "tools_claude": [
@@ -649,19 +649,19 @@
  "resueltos_por_parche": [
   {
    "fichero": "skills/flujo-interfaz/SKILL.md",
-   "linea": 65,
+   "linea": 94,
    "tipo": "segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche",
    "texto": "Lanza en segundo plano y no dupliques el trabajo de un agente mientras corre."
   },
   {
    "fichero": "skills/flujo-interfaz/SKILL.md",
-   "linea": 111,
+   "linea": 140,
    "tipo": "segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche",
    "texto": "Cuando un agente avisa de que terminó con trabajo en segundo plano, comprueba los puertos: nada debe quedar"
   },
   {
    "fichero": "skills/flujo-interfaz/SKILL.md",
-   "linea": 270,
+   "linea": 299,
    "tipo": "segundo plano (revisar a mano si habla de lanzar agentes) — resuelto por el parche",
    "texto": "- **Las tareas en segundo plano necesitan permiso para durar.** En modo `-p`, OpenCode para las tareas en segundo"
   }

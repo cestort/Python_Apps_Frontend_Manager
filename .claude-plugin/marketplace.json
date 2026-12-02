@@ -12,7 +12,7 @@
       "name": "frontend-manager",
       "source": "./",
       "description": "AI agents that review UX, fix and restyle Django/Flask apps, with an independent verifier that re-measures every claim.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "development",
       "tags": ["django", "flask", "ux", "accessibility", "playwright"]
     }
